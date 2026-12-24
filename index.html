@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompanyGame Luxe Atelier - Presentación Interactiva</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+        :root {
+            --primary: #AE9214;
+            --primary-dark: #7A5A14;
+            --primary-light: #D6C46E;
+            --amber: #6B4E14;
+            --accent-green: #7BC143;
+            --accent-teal: #00B4D8;
+            --accent-purple: #9B59B6;
+            --accent-red: #E74C3C;
+            --dark: #2D2D2D;
+            --light: #FBF8EC;
+            --white: #ffffff;
+            --cg-blue: #585858;
+            --shadow: 0 10px 40px rgba(0,0,0,0.15);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #AE9214 0%, #7A5A14 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.6s ease;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            overflow: hidden;
+            min-height: 85vh;
+        }
+
+        .slide.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--amber) 100%);
+            color: var(--white);
+            padding: 40px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+        }
+
+        .slide-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4em;
+            font-weight: 300;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 50px;
+            font-size: 5em;
+            font-weight: 800;
+            opacity: 0.18;
+            font-family: 'Montserrat', sans-serif;
+            z-index: 0;
+        }
+
+        .slide-content { padding: 40px 50px; }
+
+        /* ===== NAV ===== */
+        .nav-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--dark);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.3);
+        }
+        .nav-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(174,146,20,0.5);
+        }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .slide-counter { color: var(--white); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 1.1em; }
+
+        .progress-bar {
+            position: fixed; top: 0; left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--amber));
+            transition: width 0.4s ease;
+            z-index: 1001;
+        }
+
+        /* ===== CARDS ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        /* Cuatro tarjetas en una sola línea */
+        .card-grid.cols4 { grid-template-columns: repeat(4, 1fr); }
+        .card-grid.cols4 .card { padding: 24px 22px; }
+        .card-grid.cols4 .card h3 { font-size: 1.18em; }
+        @media (max-width: 1024px) { .card-grid.cols4 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .card-grid.cols4 { grid-template-columns: 1fr; } }
+        .card {
+            background: linear-gradient(145deg, #ffffff, #FBF8EC);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, transparent 50%, rgba(174,146,20,0.06) 50%);
+            border-radius: 0 0 0 100%;
+        }
+        .card.bd-amber { border-left-color: var(--amber); }
+        .card.bd-green { border-left-color: var(--accent-green); }
+        .card.bd-teal { border-left-color: var(--accent-teal); }
+        .card.bd-purple { border-left-color: var(--accent-purple); }
+        .card.bd-red { border-left-color: var(--accent-red); }
+        .card-icon { font-size: 2.5em; margin-bottom: 15px; }
+        .card h3 { font-family: 'Montserrat', sans-serif; font-size: 1.3em; color: var(--dark); margin-bottom: 12px; }
+        .card p { color: #666; line-height: 1.7; font-size: 0.95em; }
+        .card p strong { color: var(--dark); }
+
+        /* ===== TABLE ===== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .data-table thead { background: linear-gradient(135deg, var(--primary), var(--amber)); color: var(--white); }
+        .data-table th { padding: 16px 20px; text-align: left; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px; }
+        .data-table td { padding: 14px 20px; border-bottom: 1px solid #ECE6D0; font-size: 0.95em; }
+        .data-table tbody tr:hover { background: #F9F5E4; }
+        .data-table tbody tr:nth-child(even) { background: #FDFCF6; }
+
+        /* ===== ACCORDION (FAQ) ===== */
+        .accordion { margin-top: 25px; }
+        .accordion-item { margin-bottom: 12px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+        .accordion-header {
+            background: linear-gradient(135deg, #FBF8EC, #ffffff);
+            padding: 18px 25px; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--dark);
+            transition: all 0.3s ease; border-left: 4px solid var(--primary-light);
+        }
+        .accordion-header:hover { background: linear-gradient(135deg, #F2EBCB, #FBF8EC); border-left-color: var(--primary); }
+        .accordion-header .icon { font-size: 1.3em; transition: transform 0.3s ease; color: var(--primary); }
+        .accordion-item.active .accordion-header .icon { transform: rotate(180deg); }
+        .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: var(--white); }
+        .accordion-item.active .accordion-body { max-height: 500px; }
+        .accordion-content { padding: 20px 25px; color: #555; line-height: 1.8; }
+        .accordion-content strong { color: var(--primary-dark); }
+
+        /* ===== VALUE CHAIN ===== */
+        .value-chain { display: flex; justify-content: space-between; align-items: center; margin: 40px 0; flex-wrap: wrap; gap: 15px; }
+        .chain-box {
+            flex: 1; min-width: 150px;
+            background: linear-gradient(135deg, var(--primary), var(--amber));
+            color: var(--white); padding: 25px 20px; border-radius: 14px; text-align: center;
+            font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+        .chain-box.cb-amber { background: linear-gradient(135deg, var(--amber), #46320A); }
+        .chain-box.cb-green { background: linear-gradient(135deg, var(--accent-green), #5FA130); }
+        .chain-box.cb-teal { background: linear-gradient(135deg, var(--accent-teal), #0090AD); }
+        .chain-box:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(174,146,20,0.3); }
+        .chain-box .cb-emoji { font-size: 1.8em; display: block; margin-bottom: 8px; }
+        .chain-arrow { font-size: 2em; color: var(--primary); animation: float 2s ease infinite; }
+
+        /* ===== PERCENTAGE BARS / FACTORS ===== */
+        .factor-block { margin: 22px 0; }
+        .factor-block .pct-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.05em; color: var(--dark); }
+        .factor-block .pct-label .pct-num { color: var(--primary-dark); }
+        .percentage-track { height: 26px; background: #ECE6D0; border-radius: 13px; overflow: hidden; position: relative; }
+        .percentage-fill {
+            height: 100%; border-radius: 13px;
+            display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;
+            color: var(--white); font-weight: 700; font-size: 0.85em;
+            transition: width 1.4s ease; width: 0;
+        }
+        .slide.active .percentage-fill { width: var(--target-width); }
+        .factor-block .pct-desc { color: #666; font-size: 0.92em; line-height: 1.6; margin-top: 8px; }
+        .fill-orange { background: linear-gradient(90deg, #D6C46E, #7A5A14); }
+        .fill-amber  { background: linear-gradient(90deg, #B89D2E, #46320A); }
+        .fill-green  { background: linear-gradient(90deg, #9BD15F, #5FA130); }
+        .fill-teal   { background: linear-gradient(90deg, #33C7E8, #0090AD); }
+        .fill-purple { background: linear-gradient(90deg, #B57BCC, #7D3C98); }
+        .fill-red    { background: linear-gradient(90deg, #EC7063, #C0392B); }
+        .fill-blue   { background: linear-gradient(90deg, #2E86C1, #1A5276); }
+
+        /* ===== BADGES ===== */
+        .badge { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 0.8em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 3px; }
+        .badge-orange { background: #F2EBCB; color: #6B4E14; }
+        .badge-green { background: #E8F8D8; color: #4A8C1C; }
+        .badge-teal { background: #D4F1F9; color: #0077A3; }
+        .badge-amber { background: #FEF3CD; color: #B7860B; }
+        .badge-purple { background: #F0E2F6; color: #7D3C98; }
+
+        /* ===== TWO COLUMN ===== */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+
+        /* ===== HERO (PORTADA) ===== */
+        .hero {
+            text-align: center; padding: 70px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--amber) 55%, #DDCF8A 100%);
+            color: var(--white); position: relative; overflow: hidden;
+        }
+        .hero .hero-logo { font-size: 4.5em; margin-bottom: 10px; animation: float 3s ease infinite; }
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: 3.5em; font-weight: 800; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.15); }
+        .hero .subtitle { font-size: 1.3em; opacity: 0.95; margin-bottom: 22px; }
+        .hero .hero-context { max-width: 760px; margin: 0 auto 26px; font-size: 1.02em; line-height: 1.7; opacity: 0.95; }
+        .hero-badges { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .hero-badge { background: rgba(255,255,255,0.22); backdrop-filter: blur(10px); padding: 10px 25px; border-radius: 30px; font-weight: 600; font-size: 0.9em; }
+        .hero-brand { margin-top: 40px; display: flex; gap: 22px; align-items: center; justify-content: center; flex-wrap: wrap; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.9em; opacity: 0.95; }
+        .hero-brand .cg { letter-spacing: 3px; font-weight: 800; }
+
+        /* ===== SEGMENT ROWS ===== */
+        .seg-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; margin-bottom: 10px; }
+        .seg-row .seg-emoji { font-size: 1.7em; }
+        .seg-row strong { font-family: 'Montserrat', sans-serif; color: var(--dark); }
+        .seg-row small { color: #777; }
+
+        /* ===== FACTOR ACCORDION ===== */
+        .factor-accordion { margin: 25px 0; }
+        .factor-item { margin-bottom: 15px; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .factor-item:hover { box-shadow: 0 6px 25px rgba(0,0,0,0.12); }
+        .factor-header { padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.1em; color: var(--white); transition: all 0.3s ease; }
+        .factor-header .factor-tag { background: rgba(255,255,255,0.28); padding: 6px 16px; border-radius: 20px; font-size: 0.85em; font-weight: 800; }
+        .factor-header .factor-icon { font-size: 1.3em; transition: transform 0.3s ease; }
+        .factor-item.active .factor-header .factor-icon { transform: rotate(180deg); }
+        .factor-orange { background: linear-gradient(135deg, #AE9214, #7A5A14); }
+        .factor-amber  { background: linear-gradient(135deg, #6B4E14, #46320A); }
+        .factor-green  { background: linear-gradient(135deg, #7BC143, #5FA130); }
+        .factor-teal   { background: linear-gradient(135deg, #00B4D8, #0090AD); }
+        .factor-body { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; background: var(--white); }
+        .factor-item.active .factor-body { max-height: 400px; }
+        .factor-content { padding: 22px 25px; color: #555; line-height: 1.8; }
+        .factor-content strong { color: var(--dark); }
+
+        /* ===== MÉTODOS / TIMELINE DE IMPLEMENTACIÓN ===== */
+        .method { border-radius: 18px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.12); margin-bottom: 34px; }
+        .method.m-orange { --m1:#AE9214; --m2:#7A5A14; --msoft:rgba(174,146,20,0.07); }
+        .method.m-green  { --m1:#7BC143; --m2:#5FA130; --msoft:rgba(123,193,67,0.10); }
+        .method.m-teal   { --m1:#00B4D8; --m2:#0090AD; --msoft:rgba(0,180,216,0.09); }
+        .method.m-purple { --m1:#9B59B6; --m2:#7D3C98; --msoft:rgba(155,89,182,0.08); }
+        .method-head { background: linear-gradient(135deg, var(--m1), var(--m2)); color:#fff; padding: 24px 34px; }
+        .method-head h3 { font-family:'Montserrat'; font-size:1.55em; font-weight:800; display:flex; align-items:center; gap:12px; margin-bottom:4px; }
+        .method-head .method-quote { font-style:italic; opacity:0.93; font-size:1em; }
+        .method-body { background:#f7f8fb; padding: 28px 34px 34px; }
+        .tl-title { text-align:center; font-family:'Montserrat'; font-weight:800; font-size:1.5em; color:var(--m2); margin-bottom:6px; }
+        .tl-sub { text-align:center; font-style:italic; color:#666; margin-bottom:6px; }
+
+        .tl { position:relative; padding: 58px 8px 52px; }
+        .tl-track { display:flex; align-items:center; justify-content:space-between; position:relative; }
+        .tl-track::before { content:''; position:absolute; left:1.5%; right:1.5%; top:50%; height:4px; transform:translateY(-50%); border-radius:2px; z-index:0; background: linear-gradient(90deg, var(--m1), var(--m2)); }
+        .tl-node { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; }
+        .tl-week { width:24px; height:24px; border-radius:50%; background:#fff; border:4px solid var(--m2); box-shadow:0 2px 6px rgba(0,0,0,0.12); }
+        .tl-act { width:50px; height:50px; border-radius:50%; background: linear-gradient(135deg, var(--m1), var(--m2)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.3em; box-shadow:0 4px 14px rgba(0,0,0,0.22); }
+        .tl-label { position:absolute; left:50%; transform:translateX(-50%); width:100px; text-align:center; font-family:'Montserrat'; font-weight:700; font-size:0.66em; text-transform:uppercase; letter-spacing:0.5px; line-height:1.25; color:#54606e; }
+        .tl-label.below { top: calc(100% + 10px); }
+        .tl-label.above { bottom: calc(100% + 10px); }
+        .tl-label.wk { color:#7a8694; font-weight:600; }
+
+        .alt-sub { font-family:'Montserrat'; font-weight:800; color:var(--m2); margin: 22px 0 2px; display:flex; align-items:center; gap:8px; font-size:1.05em; }
+        .tl-auto { border:2px solid var(--m2); border-radius:14px; background:var(--msoft); padding:16px 24px; display:flex; align-items:center; gap:26px; margin-top:6px; }
+        .tl-auto-lbl { font-family:'Montserrat'; font-weight:800; color:var(--m2); font-size:1.05em; line-height:1.2; white-space:nowrap; }
+        .tl-auto-pins { display:flex; justify-content:space-around; flex:1; gap:10px; flex-wrap:wrap; }
+        .tl-auto-pin { display:flex; flex-direction:column; align-items:center; gap:8px; }
+        .tl-auto-pin .pin-lbl { font-family:'Montserrat'; font-weight:700; font-size:0.6em; text-transform:uppercase; letter-spacing:0.5px; color:var(--m2); text-align:center; line-height:1.2; }
+        .tl-auto-pin .pin-c { width:42px; height:42px; border-radius:50%; background: linear-gradient(135deg, var(--m1), var(--m2)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1em; box-shadow:0 3px 10px rgba(0,0,0,0.18); }
+        @media (max-width: 768px) {
+            .tl-auto { flex-direction:column; gap:14px; }
+            .tl-label { font-size:0.55em; width:74px; }
+        }
+
+        /* ===== CARACTERÍSTICAS DE MÉTODO ===== */
+        .features { background:#fff; border:2px solid var(--m2); border-radius:14px; padding:22px 26px; margin-top:24px; }
+        .features h4 { font-family:'Montserrat'; font-weight:800; color:var(--m2); font-size:1.15em; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+        .features ul { list-style:none; padding:0; }
+        .features li { position:relative; padding:7px 0 7px 28px; color:#444; line-height:1.5; }
+        .features li::before { content:'✓'; position:absolute; left:2px; color:var(--m2); font-weight:800; }
+        .features .ideal { margin-top:14px; background:var(--msoft); border-radius:10px; padding:12px 16px; color:#445; line-height:1.5; }
+        .features .ideal strong { color:var(--m2); }
+
+        /* ===== FACTOR COLORS / CONTENT (Valor de la Compañía) ===== */
+        .factor-purple { background: linear-gradient(135deg, #9B59B6, #7D3C98); }
+        .factor-red    { background: linear-gradient(135deg, #EC7063, #C0392B); }
+        .factor-blue   { background: linear-gradient(135deg, #2E86C1, #1A5276); }
+        .factor-item.active .factor-body { max-height: 680px; }
+        .factor-content p { margin-bottom: 10px; }
+        .factor-content p:last-child { margin-bottom: 0; }
+        .factor-consejo { background:#FBF8EC; border-left:4px solid var(--amber); border-radius:8px; padding:12px 16px; margin-top:6px; color:#555; line-height:1.6; }
+        .factor-consejo strong { color: var(--primary-dark); }
+
+        /* ===== CUADRO DE MANDO (tarjetas de informe) ===== */
+        .cm-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; margin-top:26px; }
+        @media (max-width: 1024px) { .cm-grid { grid-template-columns: repeat(2, 1fr); } }
+        /* OBSOLETO: .cm-masonry se conserva solo por compatibilidad con presentaciones antiguas. NO usar: Cuadro de Mando va siempre en .cm-grid */
+        .cm-masonry { column-count:3; column-gap:24px; margin-top:26px; }
+        .cm-masonry .cm-card { display:inline-block; width:100%; margin:0 0 24px; break-inside:avoid; -webkit-column-break-inside:avoid; }
+        @media (max-width:1024px){ .cm-masonry { column-count:2; } }
+        @media (max-width:560px){ .cm-masonry { column-count:1; } }
+        .cm-card { background:#fff; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.1); border:1px solid #eee; overflow:hidden; display:flex; flex-direction:column; transition: box-shadow .3s, transform .3s; }
+        .cm-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+        .cm-card .cm-img { padding:14px 14px 0; }
+        .cm-card .cm-img img { width:100%; border-radius:8px; border:1px solid #e6e6e6; cursor:zoom-in; display:block; transition: transform .3s ease; }
+        .cm-card .cm-img img:hover { transform: scale(1.01); }
+        .cm-card .cm-body { padding:16px 22px 22px; display:flex; flex-direction:column; flex:1; }
+        .cm-titlerow { display:flex; align-items:center; gap:10px; }
+        .cm-titlerow h3 { font-family:'Montserrat'; font-size:1.18em; color:var(--dark); display:flex; align-items:center; gap:8px; }
+        .cm-badge { margin-left:auto; background:#F2EBCB; color:#6B4E14; font-family:'Montserrat'; font-weight:700; font-size:0.66em; text-transform:uppercase; letter-spacing:0.5px; padding:5px 12px; border-radius:20px; white-space:nowrap; }
+        .cm-desc { color:#666; line-height:1.6; font-size:0.9em; margin:10px 0 14px; border-bottom:1px dashed #e2e8ee; padding-bottom:14px; }
+        .cm-why-label { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#4A3A2C,#33261B); color:#fff; font-family:'Montserrat'; font-weight:700; font-size:0.7em; text-transform:uppercase; letter-spacing:0.5px; padding:8px 16px; border-radius:20px; box-shadow:0 3px 10px rgba(51,38,27,0.3); }
+        .cm-why-text { background:#FBF8EC; border-radius:10px; padding:12px 16px; margin-top:10px; color:#555; line-height:1.6; font-size:0.88em; }
+        .cm-why-text strong { color:var(--primary-dark); }
+        @media (max-width: 768px) { .cm-grid { grid-template-columns: 1fr; } }
+
+        /* ===== DECISIONES (bloques numerados) ===== */
+        .dec-block { border-radius:16px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,0.1); margin-bottom:26px; border:1px solid #eee; }
+        .dec-head { display:flex; align-items:center; gap:18px; padding:20px 28px; background:linear-gradient(135deg, var(--primary), var(--amber)); color:#fff; }
+        .dec-num { flex-shrink:0; width:46px; height:46px; border-radius:12px; background:rgba(255,255,255,0.25); display:flex; align-items:center; justify-content:center; font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.4em; }
+        .dec-head h3 { font-family:'Montserrat',sans-serif; font-size:1.3em; margin-bottom:3px; }
+        .dec-head p { font-size:0.92em; opacity:0.95; line-height:1.45; }
+        .dec-shot { padding:22px 26px 26px; background:#f7f9fb; text-align:center; }
+        .dec-shot img { width:100%; max-width:920px; border-radius:10px; border:1px solid #e0e6ea; box-shadow:0 4px 16px rgba(0,0,0,0.1); cursor:zoom-in; transition:transform .3s ease; }
+        .dec-shot img:hover { transform:scale(1.01); }
+        /* ===== RECORRIDO POR PASOS (Cuadro de Mando y Decisiones: varias pantallas por slide) ===== */
+        .phase-intro { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:22px; color:#555; line-height:1.6; }
+        .phase-intro .badge { margin:0; }
+        * + .phase-intro { margin-top:22px; }
+        .plan-steps { position:relative; display:grid; grid-template-columns:repeat(var(--steps,9),1fr); gap:8px; margin-bottom:24px; }
+        .plan-steps::before { content:''; position:absolute; top:23px; left:calc(50% / var(--steps,9)); right:calc(50% / var(--steps,9)); height:3px; background:#e2e8ee; z-index:0; }
+        .plan-step { position:relative; z-index:1; background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:8px; font-family:'Montserrat',sans-serif; color:#777; padding:0; }
+        .plan-step .ps-num { width:46px; height:46px; border-radius:50%; background:#fff; border:3px solid #e2e8ee; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.05em; transition:all .25s ease; }
+        .plan-step .ps-label { font-size:0.74em; font-weight:700; text-align:center; line-height:1.25; }
+        .plan-step:hover .ps-num { border-color:var(--primary-light); color:var(--primary); }
+        .plan-step.active .ps-num { background:linear-gradient(135deg,var(--primary),var(--amber)); border-color:transparent; color:#fff; box-shadow:0 4px 14px rgba(0,0,0,0.18); transform:scale(1.08); }
+        .plan-step.active .ps-label { color:var(--primary-dark); }
+        .plan-panel { display:none; animation: planIn .35s ease; }
+        @keyframes planIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+        .plan-panel.active { display:block; }
+        .plan-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:16px 26px 0; background:#f7f9fb; align-items:center; }
+        .plan-tabs-label { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.72em; text-transform:uppercase; letter-spacing:0.5px; color:var(--primary-dark); margin-right:4px; }
+        .plan-tab { background:#fff; border:1px solid #dfe5ea; border-radius:20px; padding:5px 13px; font-size:0.8em; color:#555; }
+        /* Capturas de Cuadro de Mando y Decisiones: todas en el mismo tamaño pequeño; clic = lightbox */
+        .plan-panel .dec-shot img, .dec-block .dec-shot img { display:block; width:520px; max-width:100%; height:260px; object-fit:contain; background:#fff; padding:8px; margin:0 auto; }
+        .plan-panel .dec-shot::after, .dec-block .dec-shot::after { content:"🔍 Haz clic en la imagen para ampliarla"; display:block; margin-top:10px; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.78em; color:var(--primary-dark); }
+        .plan-why { padding:16px 26px 0; background:#f7f9fb; }
+        .plan-why .cm-why-text { margin-top:8px; background:#fff; }
+        @media (max-width: 900px) {
+            .plan-steps { grid-template-columns:repeat(5,1fr); row-gap:16px; }
+            .plan-steps::before { display:none; }
+        }
+
+
+        /* ===== GALLERY + LIGHTBOX ===== */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-top: 28px; }
+        .shot {
+            border-radius: 14px; overflow: hidden; background: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); border: 1px solid #eee;
+            cursor: zoom-in; transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .shot:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .shot img { width: 100%; height: auto; display: block; background: #fff; }
+        .shot figcaption {
+            padding: 14px 18px; font-family: 'Montserrat', sans-serif; font-weight: 600;
+            color: var(--dark); font-size: 0.95em;
+            border-top: 3px solid var(--primary); background: #FBF8EC;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .shot figcaption .zoom-hint { margin-left: auto; font-size: 0.78em; color: var(--primary); font-weight: 700; }
+
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(20,12,4,0.92);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 3000; padding: 30px; opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease; cursor: zoom-out;
+        }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox img { max-width: 96%; max-height: 86vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); transform: scale(0.96); transition: transform 0.3s ease; }
+        .lightbox.active img { transform: scale(1); }
+        .lightbox-caption { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 600; margin-top: 18px; font-size: 1.05em; text-align: center; }
+        .lightbox-close { position: fixed; top: 22px; right: 32px; color: #fff; font-size: 2.4em; cursor: pointer; opacity: 0.8; transition: all 0.2s ease; line-height: 1; }
+        .lightbox-close:hover { opacity: 1; transform: scale(1.15); }
+
+        /* ===== CARTELERA (estilo BusinessGlobal) ===== */
+        .cartelera-container { text-align: center; margin: 30px 0; }
+        .cartelera-img { max-width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); transition: transform 0.3s ease; cursor: zoom-in; }
+        .cartelera-img:hover { transform: scale(1.02); }
+        .cartelera-caption { margin-top: 15px; font-style: italic; color: #666; font-size: 0.95em; }
+
+        /* ===== RESERVED AVATAR BOX ===== */
+        .reserved {
+            margin: 30px auto 0; max-width: 760px; border: 2px dashed var(--primary-light); border-radius: 16px;
+            background: #FBF8EC; padding: 30px; text-align: center; color: #6E6048;
+        }
+        .reserved h3 { font-family: 'Montserrat', sans-serif; color: var(--primary-dark); margin-bottom: 8px; }
+        .reserved code { background: #F2EBCB; padding: 2px 8px; border-radius: 6px; color: var(--primary-dark); font-size: 0.9em; }
+
+        /* ===== INGRESO / PHONE ===== */
+        .plataforma-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 20px; }
+        .plataforma-steps { list-style: none; padding: 0; margin-top: 10px; }
+        .plataforma-steps li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid #ECE6D0; font-size: 1.05em; color: #444; line-height: 1.5; }
+        .plataforma-steps li:last-child { border-bottom: none; }
+        .plataforma-steps .step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--amber)); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        .plataforma-steps strong { color: var(--primary-dark); }
+        .ingreso-title { font-family:'Montserrat',sans-serif; font-weight:800; font-size:2em; color:var(--primary); line-height:1.1; margin-bottom:6px; }
+        .ingreso-title::after { content:''; display:block; width:120px; height:5px; background:var(--primary); border-radius:3px; margin-top:14px; }
+        .ingreso-list { list-style:none; padding:0; margin-top:28px; counter-reset: ing; }
+        .ingreso-list li { counter-increment: ing; position:relative; padding:14px 0 14px 42px; font-size:1.15em; color:#444; line-height:1.45; border-bottom:1px solid #ECE6D0; }
+        .ingreso-list li:last-child { border-bottom:none; }
+        .ingreso-list li::before { content: counter(ing) "."; position:absolute; left:2px; top:14px; font-family:'Montserrat',sans-serif; font-weight:800; color:var(--primary); font-size:1.05em; }
+        .ingreso-list a { color:var(--primary-dark); font-weight:700; text-decoration:none; word-break:break-all; }
+        .ingreso-list a:hover { text-decoration:underline; }
+        .phone-logo small.tagline { letter-spacing:2px; color:#9aa; font-size:0.4em; }
+        .phone-mock { width: 290px; max-width: 100%; margin: 0 auto; background: #1a1a1a; border-radius: 42px; padding: 14px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); animation: float 4s ease infinite; }
+        .phone-screen { background: #fff; border-radius: 30px; overflow: hidden; padding: 8px 26px 38px; position: relative; }
+        .phone-notch { width: 130px; height: 24px; background: #1a1a1a; border-radius: 0 0 16px 16px; margin: 0 auto 28px; }
+        .phone-logo { text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--primary); letter-spacing: 2px; font-size: 1.15em; }
+        .phone-logo small { display: block; font-size: 0.42em; letter-spacing: 3px; color: #b0b0b0; font-weight: 600; margin-top: 2px; }
+        .phone-title { text-align: center; font-size: 0.95em; color: #444; margin: 22px 0; font-weight: 600; border-top: 1px solid #eee; padding-top: 22px; }
+        .phone-field { background: #f4f4f4; border-radius: 8px; padding: 13px 14px; font-size: 0.8em; color: #9a9a9a; margin-bottom: 15px; }
+        .phone-btn { background: var(--primary); color: #fff; text-align: center; padding: 13px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 1px; font-size: 0.85em; margin-top: 6px; }
+        .phone-recover { text-align: center; font-size: 0.72em; color: var(--primary); margin-top: 18px; }
+
+        /* ===== CLOSING ===== */
+        .closing { text-align: center; padding: 70px 40px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; min-height: 85vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .closing .closing-emoji { font-size: 3.4em; margin-bottom: 16px; }
+        .closing h1 { font-family: 'Montserrat', sans-serif; font-size: 3.4em; color: #fff; margin-bottom: 14px; }
+        .closing p { color: rgba(255,255,255,0.92); font-size: 1.15em; max-width: 640px; margin: 0 auto 12px; line-height: 1.7; }
+        .closing .thanks-sub { font-size: 1.3em; opacity: 0.92; margin-bottom: 38px; }
+        .contact-box { display:inline-block; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.28); border-radius:16px; padding:24px 46px; margin: 4px auto 44px; backdrop-filter: blur(6px); }
+        .contact-line { font-size:1.12em; margin:9px 0; display:flex; align-items:center; gap:10px; justify-content:center; }
+        .contact-line a { color:#fff; text-decoration:none; }
+        .contact-line a:hover { text-decoration:underline; }
+        .sdn-logo { display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:30px; }
+        .sdn-mark { width:48px; height:48px; border-radius:50%; border:3px solid #fff; display:flex; align-items:center; justify-content:center; font-size:1.5em; }
+        .sdn-text { text-align:left; line-height:1.08; }
+        .sdn-main { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.5em; letter-spacing:3px; display:block; }
+        .sdn-sub { font-family:'Montserrat',sans-serif; font-weight:500; letter-spacing:6px; font-size:0.72em; display:block; opacity:0.95; }
+        .sdn-col { font-size:0.62em; letter-spacing:3px; display:block; opacity:0.9; text-transform:uppercase; }
+        .sdn-img-box { display:inline-block; margin-bottom:30px; }
+        .sdn-img { width:300px; max-width:80%; height:auto; display:block; margin:0 auto; }
+        .contact-line .wa-icon { width:22px; height:22px; fill:#fff; flex-shrink:0; }
+        .brand-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.2); backdrop-filter:blur(8px); padding:11px 24px; border-radius:30px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.95em; }
+        .social-row { display:flex; gap:16px; justify-content:center; margin:2px auto 32px; position:relative; z-index:1; }
+        .social-icon { width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.32); display:flex; align-items:center; justify-content:center; transition:transform 0.2s ease, background 0.2s ease; }
+        .social-icon:hover { background:rgba(255,255,255,0.32); transform:translateY(-3px); }
+        .social-icon svg { width:22px; height:22px; fill:#fff; }
+
+        /* ===== SECTION DIVIDER (slides separadoras) ===== */
+        .section-divider {
+            min-height: 85vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 60px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--amber) 60%, #DDCF8A 100%);
+            color: var(--white); position: relative; overflow: hidden;
+        }
+        .section-divider::before {
+            content: ''; position: absolute; top: -20%; left: -10%; width: 480px; height: 480px;
+            background: rgba(255,255,255,0.08); border-radius: 50%;
+        }
+        .section-divider::after {
+            content: ''; position: absolute; bottom: -25%; right: -10%; width: 380px; height: 380px;
+            background: rgba(255,255,255,0.08); border-radius: 50%;
+        }
+        .section-divider .sd-icon { font-size: 4.5em; margin-bottom: 18px; position: relative; z-index: 1; animation: float 3s ease infinite; }
+        .section-divider .sd-eyebrow { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 5px; font-size: 0.95em; opacity: 0.85; margin-bottom: 14px; position: relative; z-index: 1; text-transform: uppercase; }
+        .section-divider h1 { font-family: 'Montserrat', sans-serif; font-size: 3.4em; font-weight: 800; margin-bottom: 18px; position: relative; z-index: 1; text-shadow: 2px 2px 4px rgba(0,0,0,0.15); }
+        .section-divider p { font-size: 1.2em; opacity: 0.95; max-width: 680px; margin: 0 auto; line-height: 1.6; position: relative; z-index: 1; }
+        .section-divider .sd-rule { width: 90px; height: 4px; background: rgba(255,255,255,0.7); border-radius: 2px; margin: 26px auto 0; position: relative; z-index: 1; }
+        @media (max-width: 768px) { .section-divider h1 { font-size: 2.1em; } }
+
+        /* ===== INTRO OVERLAY ===== */
+        .intro-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 2000; transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .intro-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .intro-overlay .intro-logo { margin-bottom: 16px; animation: float 3s ease infinite; }
+        .cover-photo { width: 440px; max-width: 84%; height: auto; display: block; margin: 0 auto; border-radius: 18px; border: 4px solid rgba(255,255,255,0.9); box-shadow: 0 16px 40px rgba(0,0,0,0.30); }
+        .hero .hero-logo .cover-photo { width: 380px; }
+        .intro-overlay h1 { font-family: 'Montserrat', sans-serif; font-size: 4em; color: var(--white); font-weight: 800; margin-bottom: 14px; text-align: center; }
+        .intro-overlay p { color: rgba(255,255,255,0.85); font-size: 1.3em; margin-bottom: 40px; text-align: center; padding: 0 20px; }
+        .start-btn {
+            background: var(--white); color: var(--primary-dark); border: none;
+            padding: 18px 50px; border-radius: 40px;
+            font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.2em;
+            cursor: pointer; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .start-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F9F5E4; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        @media (max-width: 768px) {
+            .two-col, .plataforma-cols { grid-template-columns: 1fr; }
+            .slide-header h1 { font-size: 1.8em; }
+            .hero h1 { font-size: 2.2em; }
+            .value-chain { flex-direction: column; }
+            .chain-arrow { transform: rotate(90deg); }
+            .slide-content { padding: 30px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===================== INTRO OVERLAY ===================== -->
+<div class="intro-overlay" id="introOverlay">
+    <div class="intro-logo">
+<img class="cover-photo" src="assets/portada.png" alt="Luxe Atelier" onerror="this.style.display='none'">
+    </div>
+    <h1>Luxe Atelier</h1>
+    <p>Planificación y Creación de una Marca de Moda de Lujo</p>
+    <button class="start-btn" onclick="startPresentation()">▶ INICIAR PRESENTACIÓN</button>
+</div>
+
+<div class="progress-bar" id="progressBar" style="width: 0%"></div>
+
+<div class="presentation-container">
+
+    <!-- ===================== SLIDE: PORTADA + CONTEXTO ===================== -->
+    <div class="slide active" id="slide1">
+        <div class="hero">
+            <div class="hero-logo">
+<img class="cover-photo" src="assets/portada.png" alt="Luxe Atelier" onerror="this.style.display='none'">
+            </div>
+            <h1>Luxe Atelier</h1>
+            <p class="subtitle">Planificación y Creación de una Marca de Moda de Lujo</p>
+            <p class="hero-context">
+                En Luxe Atelier tu equipo crea una marca de moda de lujo desde cero: analiza la demanda, elige una línea de productos y dos segmentos prioritarios, selecciona proveedores y estilo de diseño, define la maquila, el marketing y la organización, y proyecta los resultados a tres años. Después compite durante <strong>3 periodos</strong> con las marcas de los demás equipos para hacer crecer el <strong>Valor de la Compañía</strong>.
+            </p>
+            <div class="hero-badges">
+                <span class="hero-badge">🎯 Nivel 4-5 · Emprendimiento</span>
+                <span class="hero-badge">🏆 Competitivo</span>
+                <span class="hero-badge">🗓️ 3 periodos</span>
+                <span class="hero-badge">💎 Moda de lujo</span>
+            </div>
+            <div class="hero-brand">
+                <span class="cg">C O M P A N Y G A M E</span>
+                <span>•</span>
+                <span>Simuladores de Negocios Colombia</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: CARTELERA + AVATARES ===================== -->
+    <div class="slide" id="slide2">
+        <div class="slide-header">
+            <h1>🎮 Cartelera de Simuladores</h1>
+            <h2>El portafolio CompanyGame y sus avatares de IA</h2>
+            <div class="slide-number">01</div>
+        </div>
+        <div class="slide-content">
+            <p style="color:#555;line-height:1.7;">CompanyGame ofrece una amplia gama de simuladores de negocio organizados por nivel de dificultad y área de conocimiento. <strong style="color:var(--primary-dark);">Luxe Atelier</strong> se ubica en el área de <strong>Emprendimiento</strong>, con temáticas de estrategia de marca, marketing y finanzas.</p>
+
+            <div class="cartelera-container">
+                <img class="cartelera-img" src="assets/cartelera.jpg" alt="Cartelera de simuladores CompanyGame" loading="lazy" onclick="openLightbox('assets/cartelera.jpg','Cartelera completa de simuladores CompanyGame — Niveles 1 a 7 por área de negocio')">
+                <div class="cartelera-caption">Cartelera completa de simuladores CompanyGame — Niveles 1 a 7 por área de negocio</div>
+            </div>
+
+            <div class="cartelera-container" id="avatares-container">
+                <img class="cartelera-img" src="assets/avatares.png" alt="Avatares de IA de los simuladores CompanyGame" loading="lazy"
+                     onclick="openLightbox('assets/avatares.png','Avatares de IA implementados en los simuladores CompanyGame')"
+                     onerror="this.closest('#avatares-container').style.display='none'; var p=document.getElementById('avatares-pending'); if(p) p.style.display='block';">
+                <div class="cartelera-caption">Avatares de IA implementados en los simuladores CompanyGame</div>
+            </div>
+
+            <div class="reserved" id="avatares-pending" style="display:none;">
+                <h3>🤖 Avatares de IA — pendiente de archivo</h3>
+                <p>Guarda la imagen de avatares como <code>assets/avatares.png</code> en la carpeta del proyecto y aparecerá aquí automáticamente, con el mismo estilo que la cartelera.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: INGRESO A LA PLATAFORMA ===================== -->
+    <div class="slide" id="slide3">
+        <div class="slide-header">
+            <h1>🙌 Ingreso a la Plataforma</h1>
+            <h2>Así accedes para empezar a competir</h2>
+            <div class="slide-number">02</div>
+        </div>
+        <div class="slide-content">
+            <div class="plataforma-cols">
+                <div>
+                    <ol class="ingreso-list">
+                        <li><a href="https://plataforma.companygame.net/">https://plataforma.companygame.net/</a></li>
+                        <li>Usuario y código personal (contraseña)</li>
+                        <li>Uso 100% en la nube</li>
+                        <li>Desde cualquier dispositivo y en cualquier lugar</li>
+                    </ol>
+                </div>
+                <div>
+                    <div class="phone-mock">
+                        <div class="phone-screen">
+                            <div class="phone-notch"></div>
+                            <div class="phone-logo">COMPANYGAME<small class="tagline">APRENDE SIMULANDO</small></div>
+                            <div class="phone-title">Acceso a la plataforma CompanyGame</div>
+                            <div class="phone-field">E-mail <span style="color:var(--accent-red);">*</span></div>
+                            <div class="phone-field">Código personal <span style="color:var(--accent-red);">*</span></div>
+                            <div class="phone-btn">ENTRAR</div>
+                            <div class="phone-recover">¿Olvidó su Código personal? / Recupere su contraseña</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: DIVISORIA — ENTORNO DE SIMULACIÓN [FIJO] ===================== -->
+    <div class="slide" id="slide4">
+        <div class="section-divider">
+            <div class="sd-icon">🖥️</div>
+            <div class="sd-eyebrow">Sección</div>
+            <h1>Entorno de Simulación</h1>
+            <p>Conoce la plataforma antes de empezar a competir</p>
+            <div class="sd-rule"></div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: MANUAL DEL SIMULADOR [FIJO — portada/link pendientes] ===================== -->
+    <div class="slide" id="slide5">
+        <div class="slide-header">
+            <h1>📖 Manual del Simulador</h1>
+            <h2>Tu guía de referencia para cada decisión del periodo</h2>
+            <div class="slide-number">03</div>
+        </div>
+        <div class="slide-content">
+            <div class="plataforma-cols">
+                <div>
+                    <div class="cartelera-container" id="manual-container">
+                        <img class="cartelera-img" src="assets/manual-cover.png" alt="Portada del Manual de Luxe Atelier" loading="lazy"
+                             onclick="openLightbox('assets/manual-cover.png','Manual de Luxe Atelier')"
+                             onerror="this.closest('#manual-container').style.display='none'; var p=document.getElementById('manual-pending'); if(p) p.style.display='block';">
+                    </div>
+                    <div class="reserved" id="manual-pending" style="display:none;">
+                        <h3>📖 Foto del manual — pendiente de archivo</h3>
+                        <p>Guarda la portada o una captura del manual como <code>assets/manual-cover.png</code> en la carpeta del proyecto y aparecerá aquí automáticamente.</p>
+                    </div>
+                </div>
+                <div>
+                    <p style="color:#555;line-height:1.7;margin-bottom:24px;">El manual explica en detalle cada área de decisión, las fórmulas del simulador y cómo interpretar el Cuadro de Mando. Consúltalo siempre que tengas dudas antes de enviar tus decisiones.</p>
+                    <a href="assets/MU_LuxeAtelier.pdf" target="_blank" rel="noopener" class="phone-btn" style="display:block;text-decoration:none;padding:16px;font-size:0.95em;">📥 DESCARGAR EL MANUAL</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- ===================== SLIDE: ¿QUÉ ES? [VARIABLE] ===================== -->
+    <div class="slide" id="slide6">
+        <div class="slide-header">
+            <h1>¿Qué es Luxe Atelier?</h1>
+            <h2>Planificación y creación de una marca de moda de lujo</h2>
+            <div class="slide-number">04</div>
+        </div>
+        <div class="slide-content">
+            <div class="card-grid cols4">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Tu Misión</h3>
+                    <p>Diseñar una <strong>nueva marca de lujo</strong> con un modelo de negocio diferenciado, a partir de las preferencias de los segmentos que decidas priorizar, y ponerla a competir.</p>
+                </div>
+                <div class="card bd-amber">
+                    <div class="card-icon">🏙️</div>
+                    <h3>El Mercado</h3>
+                    <p>Una gran ciudad de cerca de un millón de habitantes, con <strong>4 líneas de producto</strong>, <strong>4 segmentos</strong> de demanda y marcas competidoras ya establecidas.</p>
+                </div>
+                <div class="card bd-green">
+                    <div class="card-icon">🔄</div>
+                    <h3>Dos Fases</h3>
+                    <p><strong>Planificación</strong> (periodo 0): diseñas la marca y proyectas sus resultados. <strong>Gestión</strong> (periodos 1 a 3): compites en el mercado con los demás equipos.</p>
+                </div>
+                <div class="card bd-teal">
+                    <div class="card-icon">🚀</div>
+                    <h3>Lo que Aprenderás</h3>
+                    <p>Creatividad, análisis, planificación, trabajo en equipo, toma de decisiones y visión global de un negocio. El objetivo no es ganar, sino <strong>aprender</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: CADENA DE VALOR [VARIABLE] ===================== -->
+    <div class="slide" id="slide7">
+        <div class="slide-header">
+            <h1>🔗 Cadena de Valor</h1>
+            <h2>De la idea de marca a los resultados</h2>
+            <div class="slide-number">05</div>
+        </div>
+        <div class="slide-content">
+            <div class="value-chain">
+                <div class="chain-box"><span class="cb-emoji">🔍</span>Análisis de<br>Demanda</div>
+                <div class="chain-arrow">➜</div>
+                <div class="chain-box cb-amber"><span class="cb-emoji">🧵</span>Materia<br>Prima</div>
+                <div class="chain-arrow">➜</div>
+                <div class="chain-box cb-green"><span class="cb-emoji">🪡</span>Maquila y<br>Estilos</div>
+                <div class="chain-arrow">➜</div>
+                <div class="chain-box cb-teal"><span class="cb-emoji">📣</span>Marketing<br>y Marca</div>
+                <div class="chain-arrow">➜</div>
+                <div class="chain-box"><span class="cb-emoji">📈</span>Evaluación de<br>Resultados</div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🔍</div>
+                    <h3>Análisis de Demanda</h3>
+                    <p>Conoces el mercado y sus segmentos, y defines tu propuesta de valor.</p>
+                </div>
+                <div class="card bd-amber">
+                    <div class="card-icon">🧵</div>
+                    <h3>Materia Prima</h3>
+                    <p>Eliges entre distintos proveedores para los dos materiales de tu línea.</p>
+                </div>
+                <div class="card bd-green">
+                    <div class="card-icon">🪡</div>
+                    <h3>Maquila y Estilos</h3>
+                    <p>Defines el estilo de diseño, la calidad de producción y ensamblaje, y el logotipo.</p>
+                </div>
+                <div class="card bd-teal">
+                    <div class="card-icon">📣</div>
+                    <h3>Marketing y Marca</h3>
+                    <p>Priorizas los medios de promoción, das personalidad a la marca y proyectas ventas e ingresos.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3>Evaluación de Resultados</h3>
+                    <p>Fijas precios, revisas el margen y la financiación, y compruebas si el plan es viable.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: PRODUCCIÓN / INSUMOS [VARIABLE] ===================== -->
+    <div class="slide" id="slide8">
+        <div class="slide-header">
+            <h1>🧵 Materiales y Maquila</h1>
+            <h2>Con qué se hace tu colección y cómo se fabrica</h2>
+            <div class="slide-number">06</div>
+        </div>
+        <div class="slide-content">
+            <p style="color:#555;line-height:1.7;">Tu marca se especializa en <strong>una sola línea</strong> y fabrica <strong>tres</strong> de sus siete productos. Cada línea necesita <strong>dos materiales</strong>, y para cada uno eliges entre un proveedor <strong>Premium</strong> y uno <strong>Deluxe</strong>, más sofisticado y costoso.</p>
+            <table class="data-table">
+                <thead><tr><th>Línea</th><th>Material 1</th><th>Material 2</th><th>Algunos productos</th></tr></thead>
+                <tbody>
+                    <tr><td>👗 Ropa</td><td>Telas</td><td>Avíos (botones, cremalleras, broches…)</td><td>Vestidos, pantalones, faldas, abrigos, trajes de noche…</td></tr>
+                    <tr><td>💄 Imagen</td><td>Cosméticos</td><td>Packaging</td><td>Perfumes, maquillaje, lápices labiales, cremas…</td></tr>
+                    <tr><td>💍 Bisutería</td><td>Metales y piedras preciosas</td><td>Packaging</td><td>Collares, pulseras, pendientes, anillos, broches…</td></tr>
+                    <tr><td>👠 Calzado</td><td>Pieles</td><td>Avíos</td><td>Zapatos, botas, sandalias, tacones, bolsos, carteras…</td></tr>
+                </tbody>
+            </table>
+            <div style="height:34px;"></div>
+            <div class="card-grid cols4">
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Maquila Estándar</h3>
+                    <p>Procesos estandarizados y eficientes: la opción más económica y rápida, con menor exclusividad.</p>
+                </div>
+                <div class="card bd-amber">
+                    <div class="card-icon">🎨</div>
+                    <h3>Maquila Especializada</h3>
+                    <p>Permite personalizar colores, tamaños y detalles: un nivel intermedio de exclusividad.</p>
+                </div>
+                <div class="card bd-green">
+                    <div class="card-icon">🪡</div>
+                    <h3>Maquila Artesanal</h3>
+                    <p>Producción individual y cuidadosa: el costo más alto y la máxima distinción.</p>
+                </div>
+                <div class="card bd-teal">
+                    <div class="card-icon">🔖</div>
+                    <h3>Logotipo</h3>
+                    <p>Básico, selecto o personalizado. Su costo depende de la línea de producto.</p>
+                </div>
+            </div>
+            <div style="margin-top:30px; border-radius:14px; border-left:5px solid var(--primary); background:var(--light); padding:20px 26px;">
+                <h3 style="font-family:'Montserrat',sans-serif; color:var(--primary-dark); margin-bottom:8px;">🧮 ¿Cuánto cuesta una pieza?</h3>
+                <p style="color:#555; line-height:1.7;"><strong>Material 1 + Material 2 + maquila + logotipo</strong>, según el producto. Multiplícalo por las unidades previstas y tendrás el costo total.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: ÁREAS DE DECISIÓN [VARIABLE] ===================== -->
+    <div class="slide" id="slide9">
+        <div class="slide-header">
+            <h1>⚙️ Áreas de Decisión</h1>
+            <h2>9 apartados para planificar y 3 periodos para competir</h2>
+            <div class="slide-number">07</div>
+        </div>
+        <div class="slide-content">
+            <h3 style="font-family:'Montserrat',sans-serif; color:var(--primary-dark); margin-bottom:14px;">🧭 Fase 1 · Planificación (periodo 0)</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🗺️</div>
+                    <h3>1 · Demanda</h3>
+                    <p>Entorno, líneas de producto y segmentos del mercado.</p>
+                </div>
+                <div class="card bd-amber">
+                    <div class="card-icon">💎</div>
+                    <h3>2 · Propuesta de Valor</h3>
+                    <p>Línea, segmentos prioritarios, productos y prioridades de la marca.</p>
+                </div>
+                <div class="card bd-green">
+                    <div class="card-icon">🧵</div>
+                    <h3>3 · Materia Prima</h3>
+                    <p>Proveedores de los dos materiales y estilo de diseño.</p>
+                </div>
+                <div class="card bd-teal">
+                    <div class="card-icon">🪡</div>
+                    <h3>4 · Maquila</h3>
+                    <p>Calidad de la producción y del logotipo.</p>
+                </div>
+                <div class="card bd-purple">
+                    <div class="card-icon">📣</div>
+                    <h3>5 · Marketing Mix</h3>
+                    <p>Medios y gasto de promoción, y atributos de la marca.</p>
+                </div>
+                <div class="card bd-red">
+                    <div class="card-icon">👥</div>
+                    <h3>6 · Organización</h3>
+                    <p>Innovación, plantilla, salarios, formación y perfiles.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💶</div>
+                    <h3>7 · Previsión de Ventas</h3>
+                    <p>Participación en el mercado, precios e ingresos.</p>
+                </div>
+                <div class="card bd-amber">
+                    <div class="card-icon">📈</div>
+                    <h3>8 · Margen Operativo</h3>
+                    <p>Costos, gastos, capital, préstamo y resultados.</p>
+                </div>
+                <div class="card bd-green">
+                    <div class="card-icon">✅</div>
+                    <h3>9 · Evaluación</h3>
+                    <p>Diagnóstico FODA y controles de todo el plan.</p>
+                </div>
+            </div>
+            <div style="margin-top:30px; border-radius:14px; border-left:5px solid var(--primary); background:var(--light); padding:20px 26px;">
+                <h3 style="font-family:'Montserrat',sans-serif; color:var(--primary-dark); margin-bottom:8px;">🏁 Fase 2 · Gestión (periodos 1 a 3)</h3>
+                <p style="color:#555; line-height:1.7;">Tu marca sale al mercado y compite con las de los demás equipos. En cada ronda ajustas tu estrategia. Algunas decisiones de la planificación, como la <strong>línea de productos</strong>, ya no se pueden cambiar.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: SEGMENTOS [VARIABLE] ===================== -->
+    <div class="slide" id="slide10">
+        <div class="slide-header">
+            <h1>🎯 Segmentos</h1>
+            <h2>4 perfiles de cliente: tú priorizas dos</h2>
+            <div class="slide-number">08</div>
+        </div>
+        <div class="slide-content">
+            <div class="two-col">
+                <div>
+                    <div class="seg-row" style="background:#FBF8EC;">
+                        <span class="seg-emoji">👔</span>
+                        <div><strong>Clásico</strong><br><small>Consumidores de todas las edades que buscan marcas acordes con su estilo de vida y sus valores; valoran lo sostenible y lo ético.</small></div>
+                    </div>
+                    <div class="seg-row" style="background:#F2FAFB;">
+                        <span class="seg-emoji">✈️</span>
+                        <div><strong>Premier</strong><br><small>Clientes internacionales que compran alta calidad mientras viajan y aprecian la cultura y la tradición local.</small></div>
+                    </div>
+                    <div class="seg-row" style="background:#F1EEFB;">
+                        <span class="seg-emoji">💎</span>
+                        <div><strong>Diamond</strong><br><small>Personas con gran capacidad económica que buscan productos distintivos y están dispuestas a pagar precios elevados.</small></div>
+                    </div>
+                    <div class="seg-row" style="background:#EFF9F2;">
+                        <span class="seg-emoji">🌟</span>
+                        <div><strong>Exclusivo</strong><br><small>Muy involucrados en la moda: quieren expresar un estilo único, con ediciones limitadas o colaboraciones.</small></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-family:'Montserrat',sans-serif; color:var(--primary-dark); margin-bottom:14px;">📊 Demanda potencial por línea y segmento</h3>
+                    <table class="data-table" style="margin-top:0;">
+                        <thead><tr><th>Línea</th><th>Clásico</th><th>Premier</th><th>Diamond</th><th>Exclusivo</th></tr></thead>
+                        <tbody>
+                            <tr><td>👗 Ropa</td><td>4.573</td><td>9.146</td><td>22.865</td><td>9.146</td></tr>
+                            <tr><td>💄 Imagen</td><td>16.544</td><td>5.515</td><td>3.676</td><td>11.029</td></tr>
+                            <tr><td>💍 Bisutería</td><td>7.279</td><td>10.919</td><td>14.558</td><td>3.640</td></tr>
+                            <tr><td>👠 Calzado</td><td>25.735</td><td>12.867</td><td>6.434</td><td>12.867</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="color:#777; font-size:0.85em; margin:8px 0 22px;">Datos del escenario de demostración; pueden variar en tu simulación.</p>
+                    <h3 style="font-family:'Montserrat',sans-serif; color:var(--primary-dark); margin-bottom:14px;">✅ Criterios de decisión</h3>
+                    <div>
+                        <span class="badge badge-orange">🏅 Estatus</span>
+                        <span class="badge badge-amber">🪡 Artesanía</span>
+                        <span class="badge badge-green">💎 Distinción</span>
+                        <span class="badge badge-purple">✨ Glamour</span>
+                        <span class="badge badge-teal">🙋 Servicio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: VALOR DE LA COMPAÑÍA [VARIABLE] ===================== -->
+    <div class="slide" id="slide11">
+        <div class="slide-header">
+            <h1>🏆 Valor de la Compañía</h1>
+            <h2>El parámetro que resume la calidad de tu gestión</h2>
+            <div class="slide-number">09</div>
+        </div>
+        <div class="slide-content">
+            <p style="color:#555;line-height:1.7;">El simulador valora la gestión de cada equipo a través del <strong>Valor de la Compañía</strong>. Tu planificación puede condicionarlo en parte, y dejar decisiones sin tomar reduce tu competitividad y lo afecta. Estos son los aspectos que el simulador controla en tu plan:</p>
+            <div class="factor-accordion">
+                <div class="factor-item">
+                    <div class="factor-header factor-orange" onclick="toggleFactor(this)">
+                        <span>💎 Propuesta de Valor</span>
+                        <span style="display:flex; align-items:center; gap:14px;"><span class="factor-tag">Control</span><span class="factor-icon">▼</span></span>
+                    </div>
+                    <div class="factor-body"><div class="factor-content">
+                        <p><strong>Descripción:</strong> La coherencia entre tus prioridades y lo que piden los segmentos.</p>
+                        <p><strong>¿Qué evalúa?</strong> La cercanía de tu propuesta al ideal de cada segmento, ponderada por la prioridad que le diste.</p>
+                        <div class="factor-consejo"><strong>💡 Consejo:</strong> Consulta los criterios de tus dos segmentos antes de repartir los 19 puntos.</div>
+                    </div></div>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-header factor-amber" onclick="toggleFactor(this)">
+                        <span>🏷️ Diseño de la Marca</span>
+                        <span style="display:flex; align-items:center; gap:14px;"><span class="factor-tag">Control</span><span class="factor-icon">▼</span></span>
+                    </div>
+                    <div class="factor-body"><div class="factor-content">
+                        <p><strong>Descripción:</strong> La personalidad con la que te recordará el cliente.</p>
+                        <p><strong>¿Qué evalúa?</strong> La proximidad de los siete atributos de tu marca al ideal de cada segmento.</p>
+                        <div class="factor-consejo"><strong>💡 Consejo:</strong> No busques el verde en todos los segmentos: concéntrate en los prioritarios.</div>
+                    </div></div>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-header factor-purple" onclick="toggleFactor(this)">
+                        <span>📣 Plan de Marketing</span>
+                        <span style="display:flex; align-items:center; gap:14px;"><span class="factor-tag">Control</span><span class="factor-icon">▼</span></span>
+                    </div>
+                    <div class="factor-body"><div class="factor-content">
+                        <p><strong>Descripción:</strong> Cómo das a conocer tu colección.</p>
+                        <p><strong>¿Qué evalúa?</strong> La prioridad de los medios según las preferencias de los segmentos y el gasto frente a los ingresos.</p>
+                        <div class="factor-consejo"><strong>💡 Consejo:</strong> Invierte al menos el 5 % de los ingresos previstos y prioriza los medios que prefieren tus clientes.</div>
+                    </div></div>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-header factor-green" onclick="toggleFactor(this)">
+                        <span>💰 Ingresos y Beneficio</span>
+                        <span style="display:flex; align-items:center; gap:14px;"><span class="factor-tag">Control</span><span class="factor-icon">▼</span></span>
+                    </div>
+                    <div class="factor-body"><div class="factor-content">
+                        <p><strong>Descripción:</strong> Lo que tu marca vende y lo que realmente gana.</p>
+                        <p><strong>¿Qué evalúa?</strong> Los ingresos previstos, los costos de las ventas, los gastos de operación y el beneficio resultante.</p>
+                        <div class="factor-consejo"><strong>💡 Consejo:</strong> Vender mucho no basta: el precio debe cubrir materiales, maquila, logotipo y gastos.</div>
+                    </div></div>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-header factor-teal" onclick="toggleFactor(this)">
+                        <span>🏦 Rentabilidad y Endeudamiento</span>
+                        <span style="display:flex; align-items:center; gap:14px;"><span class="factor-tag">Control</span><span class="factor-icon">▼</span></span>
+                    </div>
+                    <div class="factor-body"><div class="factor-content">
+                        <p><strong>Descripción:</strong> La salud financiera de la compañía.</p>
+                        <p><strong>¿Qué evalúa?</strong> La rentabilidad de la inversión (ROA) y la financiera (ROE), y el peso de la deuda.</p>
+                        <div class="factor-consejo"><strong>💡 Consejo:</strong> Equilibra capital y préstamo para no depender del crédito automático a corto plazo.</div>
+                    </div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: DIVISORIA — PLANIFICACIÓN ===================== -->
+    <div class="slide" id="slide12">
+        <div class="section-divider">
+            <div class="sd-icon">🧭</div>
+            <div class="sd-eyebrow">Sección</div>
+            <h1>Planificación</h1>
+            <p>Fase 1 · Diseña tu marca de lujo y proyecta sus resultados antes de competir</p>
+            <div class="sd-rule"></div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 🗺️ 1 · Demanda ===================== -->
+    <div class="slide" id="slide13">
+        <div class="slide-header">
+            <h1>🗺️ 1 · Demanda</h1>
+            <h2>Planificación — conoce el mercado antes de decidir</h2>
+            <div class="slide-number">10</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">6 pantallas</span>
+                <span>Aquí solo <strong>consultas</strong>: entorno, líneas de producto, segmentos y demanda. Es la base de todo tu plan.</span>
+            </div>
+            <div class="plan-steps" style="--steps:6">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Entorno</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Líneas</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Productos</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Segmentos</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,6)"><span class="ps-num">6</span><span class="ps-label">Potencial</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>🗺️ Conoce la demanda</h3><p>Pantalla de inicio del área: el escenario, las líneas de productos, los productos y la creación de tu colección.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Antes de diseñar conviene saber para quién diseñas y qué mercado te espera.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-dem-inicio.jpg" alt="Planificación · Demanda — Conoce la demanda" loading="lazy" onclick="openLightbox('assets/plan-dem-inicio.jpg','Planificación · Demanda — Conoce la demanda')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>🌍 Entorno de simulación</h3><p>La evolución de la moda de lujo, las motivaciones para crear una marca, los tipos de clientes y los datos macroeconómicos del escenario.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">El clima político y social, los precios y el tipo de interés pueden aumentar o reducir la demanda.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-dem-entorno.jpg" alt="Planificación · Demanda — Entorno de simulación" loading="lazy" onclick="openLightbox('assets/plan-dem-entorno.jpg','Planificación · Demanda — Entorno de simulación')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>👗 Líneas de producto</h3><p>Las cuatro líneas entre las que podrás elegir: ropa, imagen, bisutería y calzado.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Tu marca se especializa en una sola línea, así que vale la pena comparar las cuatro con calma.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-dem-lineas.jpg" alt="Planificación · Demanda — Líneas de producto" loading="lazy" onclick="openLightbox('assets/plan-dem-lineas.jpg','Planificación · Demanda — Líneas de producto')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>🧥 Productos disponibles</h3><p>Los siete productos de cada línea, con una descripción breve de cada uno.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">De los siete solo fabricarás tres: aquí empiezas a imaginar tu colección.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-dem-productos.jpg" alt="Planificación · Demanda — Productos disponibles" loading="lazy" onclick="openLightbox('assets/plan-dem-productos.jpg','Planificación · Demanda — Productos disponibles')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>👥 Segmentos de demanda</h3><p>La ficha de los cuatro segmentos: Clásico, Diamond, Premier y Exclusivo.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Cada segmento busca algo distinto; conocerlos te ayuda a elegir a los dos que vas a priorizar.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-dem-segmentos.jpg" alt="Planificación · Demanda — Segmentos de demanda" loading="lazy" onclick="openLightbox('assets/plan-dem-segmentos.jpg','Planificación · Demanda — Segmentos de demanda')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="6">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">6</div><div><h3>📊 Demanda potencial</h3><p>Población por línea de productos, grupos de edad y demanda efectiva de cada producto por segmento.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Son los números que respaldan tu elección de línea, segmentos y productos.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-dem-potencial.jpg" alt="Planificación · Demanda — Demanda potencial" loading="lazy" onclick="openLightbox('assets/plan-dem-potencial.jpg','Planificación · Demanda — Demanda potencial')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 💎 2 · Propuesta de Valor ===================== -->
+    <div class="slide" id="slide14">
+        <div class="slide-header">
+            <h1>💎 2 · Propuesta de Valor</h1>
+            <h2>Planificación — define la identidad de tu marca</h2>
+            <div class="slide-number">11</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">6 pantallas</span>
+                <span>Es el corazón del plan: eliges <strong>una línea</strong>, <strong>dos segmentos</strong> y <strong>tres productos</strong>, y repartes tus prioridades.</span>
+            </div>
+            <div class="plan-steps" style="--steps:6">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Línea</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Segmentos</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Productos</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Propuesta</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,6)"><span class="ps-num">6</span><span class="ps-label">Revisión</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>🧭 Directrices estratégicas</h3><p>Pautas para definir la identidad, la calidad, el servicio y el posicionamiento de tu marca.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Una marca de lujo coherente se nota en todas sus decisiones; estas pautas te dan el hilo conductor.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-val-inicio.jpg" alt="Planificación · Propuesta de Valor — Directrices estratégicas" loading="lazy" onclick="openLightbox('assets/plan-val-inicio.jpg','Planificación · Propuesta de Valor — Directrices estratégicas')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>👗 Línea de productos</h3><p>Seleccionas una de las cuatro líneas y explicas los criterios de tu elección.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">De la línea dependen los materiales, los productos y los costos: si la cambias después, tendrás que rehacer las demás decisiones.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-val-linea.jpg" alt="Planificación · Propuesta de Valor — Línea de productos" loading="lazy" onclick="openLightbox('assets/plan-val-linea.jpg','Planificación · Propuesta de Valor — Línea de productos')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>🎯 Priorización de segmentos</h3><p>Marcas dos segmentos y repartes hasta 7 puntos entre ellos, con un valor de 1 a 5 para cada uno.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">La prioridad que asignes fija el nivel de exigencia con el que se evaluará tu propuesta en cada segmento.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-val-segmentos.jpg" alt="Planificación · Propuesta de Valor — Priorización de segmentos" loading="lazy" onclick="openLightbox('assets/plan-val-segmentos.jpg','Planificación · Propuesta de Valor — Priorización de segmentos')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>🧥 Selección de productos</h3><p>Eliges tres de los siete productos de tu línea y argumentas la selección.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Una colección corta y bien pensada transmite exclusividad y se ajusta mejor a tus segmentos.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-val-productos.jpg" alt="Planificación · Propuesta de Valor — Selección de productos" loading="lazy" onclick="openLightbox('assets/plan-val-productos.jpg','Planificación · Propuesta de Valor — Selección de productos')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>💎 Propuesta de valor</h3><p>Escribes la oportunidad, las alternativas y tu propuesta, y repartes 19 puntos entre calidad, artesanía, distinción, glamour, servicio y economía.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">No puedes ser el mejor en todo: los puntos te obligan a decidir en qué se diferencia tu marca.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-val-propuesta.jpg" alt="Planificación · Propuesta de Valor — Propuesta de valor" loading="lazy" onclick="openLightbox('assets/plan-val-propuesta.jpg','Planificación · Propuesta de Valor — Propuesta de valor')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="6">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">6</div><div><h3>🔎 Revisa el contenido</h3><p>El resumen de tus prioridades y de los argumentos que escribió el equipo.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Leer el planteamiento completo permite detectar contradicciones antes de avanzar.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-val-revision.jpg" alt="Planificación · Propuesta de Valor — Revisa el contenido" loading="lazy" onclick="openLightbox('assets/plan-val-revision.jpg','Planificación · Propuesta de Valor — Revisa el contenido')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 🧵 3 · Materia Prima ===================== -->
+    <div class="slide" id="slide15">
+        <div class="slide-header">
+            <h1>🧵 3 · Materia Prima</h1>
+            <h2>Planificación — materiales, proveedores y estilo</h2>
+            <div class="slide-number">12</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">5 pantallas</span>
+                <span>Decides el <strong>proveedor</strong> de cada uno de los dos materiales y el <strong>estilo de diseño</strong> de la colección.</span>
+            </div>
+            <div class="plan-steps" style="--steps:5">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Materiales</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Estilos</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Diseño</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Costos</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>🧵 Materia prima y diseño</h3><p>Pantalla de inicio: materia prima, estilo de diseño, evaluación y total de costos.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Los materiales y el estilo son lo primero que el cliente percibe de una prenda de lujo.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mat-inicio.jpg" alt="Planificación · Materia Prima — Materia prima y diseño" loading="lazy" onclick="openLightbox('assets/plan-mat-inicio.jpg','Planificación · Materia Prima — Materia prima y diseño')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>📦 Materiales y proveedores</h3><p>Compras dos materiales y, para cada uno, eliges entre el proveedor Premium y el Deluxe comparando sus costos.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Deluxe es más sofisticado y también más costoso: elige según la propuesta de valor que definiste.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mat-materiales.jpg" alt="Planificación · Materia Prima — Materiales y proveedores" loading="lazy" onclick="openLightbox('assets/plan-mat-materiales.jpg','Planificación · Materia Prima — Materiales y proveedores')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>🎨 Tipos de estilos</h3><p>Los siete estilos de diseño: casual, clásico, elegante, romántico, seductor, creativo y dramático.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Cada estilo comunica una personalidad distinta; piensa cuál representa mejor a tu marca.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mat-estilos.jpg" alt="Planificación · Materia Prima — Tipos de estilos" loading="lazy" onclick="openLightbox('assets/plan-mat-estilos.jpg','Planificación · Materia Prima — Tipos de estilos')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>✂️ Estilo de diseño</h3><p>Consultas las preferencias de estilo de tus segmentos y seleccionas uno solo.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">La tabla te muestra qué prefieren tus clientes: no se trata de tu gusto, sino del suyo.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mat-diseno.jpg" alt="Planificación · Materia Prima — Estilo de diseño" loading="lazy" onclick="openLightbox('assets/plan-mat-diseno.jpg','Planificación · Materia Prima — Estilo de diseño')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>🧮 Costos de materia prima</h3><p>El costo de los dos materiales por producto y el total de los tres productos elegidos.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Es el primer componente del costo de cada pieza y condiciona el precio que podrás fijar.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mat-costos.jpg" alt="Planificación · Materia Prima — Costos de materia prima" loading="lazy" onclick="openLightbox('assets/plan-mat-costos.jpg','Planificación · Materia Prima — Costos de materia prima')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 🪡 4 · Maquila ===================== -->
+    <div class="slide" id="slide16">
+        <div class="slide-header">
+            <h1>🪡 4 · Maquila</h1>
+            <h2>Planificación — producción, ensamblaje y logotipo</h2>
+            <div class="slide-number">13</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">4 pantallas</span>
+                <span>Defines <strong>cómo se fabrica</strong> tu colección y la <strong>calidad del logotipo</strong> que la distingue.</span>
+            </div>
+            <div class="plan-steps" style="--steps:4">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Calidad</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Logotipo</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Costos</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>🪡 Maquila</h3><p>Qué incluye: costura y ensamblaje, acabados, diseño e impresión del logotipo.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">En el lujo, el control de la producción es parte del producto.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-maq-inicio.jpg" alt="Planificación · Maquila — Maquila" loading="lazy" onclick="openLightbox('assets/plan-maq-inicio.jpg','Planificación · Maquila — Maquila')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>🏅 Calidad de maquila</h3><p>Eliges entre maquila estándar, especializada o artesanal, con el costo de cada opción por producto.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">La artesanal ofrece la mayor exclusividad, pero encarece cada pieza: busca la coherencia con tus precios.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-maq-calidad.jpg" alt="Planificación · Maquila — Calidad de maquila" loading="lazy" onclick="openLightbox('assets/plan-maq-calidad.jpg','Planificación · Maquila — Calidad de maquila')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>🔖 Calidad del logotipo</h3><p>Seleccionas un logotipo básico, selecto o personalizado y consultas su costo.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">El logotipo posiciona tus productos como distintivos y aumenta el valor que percibe el cliente.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-maq-logotipo.jpg" alt="Planificación · Maquila — Calidad del logotipo" loading="lazy" onclick="openLightbox('assets/plan-maq-logotipo.jpg','Planificación · Maquila — Calidad del logotipo')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>🧮 Costos de maquila y logotipo</h3><p>El costo por producto de la maquila y del logotipo elegidos.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Súmalo a la materia prima para conocer cuánto cuesta realmente producir.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-maq-costos.jpg" alt="Planificación · Maquila — Costos de maquila y logotipo" loading="lazy" onclick="openLightbox('assets/plan-maq-costos.jpg','Planificación · Maquila — Costos de maquila y logotipo')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 📣 5 · Marketing Mix ===================== -->
+    <div class="slide" id="slide17">
+        <div class="slide-header">
+            <h1>📣 5 · Marketing Mix</h1>
+            <h2>Planificación — promoción y atributos de marca</h2>
+            <div class="slide-number">14</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">6 pantallas</span>
+                <span>Priorizas los <strong>medios de promoción</strong>, decides el <strong>gasto</strong> y defines la <strong>personalidad</strong> de tu marca.</span>
+            </div>
+            <div class="plan-steps" style="--steps:6">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Medios</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Gasto</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Control</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Atributos</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,6)"><span class="ps-num">6</span><span class="ps-label">Marca</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>📣 Marketing Mix</h3><p>Pantalla de inicio: promoción, gasto, atributos de la marca y evaluación de tus decisiones.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Una gran colección necesita que sus clientes la conozcan y la deseen.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mkt-inicio.jpg" alt="Planificación · Marketing Mix — Marketing Mix" loading="lazy" onclick="openLightbox('assets/plan-mkt-inicio.jpg','Planificación · Marketing Mix — Marketing Mix')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>📱 Medios de promoción</h3><p>Los ocho medios disponibles: mailing, eventos exclusivos, patrocinio, redes sociales, medios selectos, celebridades, influencers y experiencias únicas.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">No todos los medios llegan igual a cada segmento.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mkt-medios.jpg" alt="Planificación · Marketing Mix — Medios de promoción" loading="lazy" onclick="openLightbox('assets/plan-mkt-medios.jpg','Planificación · Marketing Mix — Medios de promoción')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>💸 Gasto en promoción</h3><p>Repartes 21 puntos entre los ocho medios y fijas el presupuesto de promoción de los tres años.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Compara tus prioridades con las preferencias de tus segmentos. Se recomienda invertir al menos el 5 % de los ingresos previstos.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mkt-gasto.jpg" alt="Planificación · Marketing Mix — Gasto en promoción" loading="lazy" onclick="openLightbox('assets/plan-mkt-gasto.jpg','Planificación · Marketing Mix — Gasto en promoción')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>🚦 Evaluación de marketing</h3><p>Revisa si el gasto alcanza el mínimo recomendado y cómo valora tu plan cada segmento.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">El verde confirma que el plan de promoción convence a tus segmentos prioritarios.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mkt-evaluacion.jpg" alt="Planificación · Marketing Mix — Evaluación de marketing" loading="lazy" onclick="openLightbox('assets/plan-mkt-evaluacion.jpg','Planificación · Marketing Mix — Evaluación de marketing')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>✨ Atributos de la marca</h3><p>Repartes 21 puntos entre siete atributos: género, edad, diseño, estilo, calidad, durabilidad y conciencia.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Los atributos dan personalidad a la marca y la fijan en la mente de tu cliente.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mkt-atributos.jpg" alt="Planificación · Marketing Mix — Atributos de la marca" loading="lazy" onclick="openLightbox('assets/plan-mkt-atributos.jpg','Planificación · Marketing Mix — Atributos de la marca')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="6">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">6</div><div><h3>🏷️ Evaluación de la marca</h3><p>Qué tan cerca está tu marca del ideal de cada segmento.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Cuanto mayor sea la prioridad del segmento, más cerca del ideal debes estar para obtener el verde.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mkt-marca.jpg" alt="Planificación · Marketing Mix — Evaluación de la marca" loading="lazy" onclick="openLightbox('assets/plan-mkt-marca.jpg','Planificación · Marketing Mix — Evaluación de la marca')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 👥 6 · Organización ===================== -->
+    <div class="slide" id="slide18">
+        <div class="slide-header">
+            <h1>👥 6 · Organización</h1>
+            <h2>Planificación — innovación, plantilla y talento</h2>
+            <div class="slide-number">15</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">7 pantallas</span>
+                <span>Decides cuánto inviertes en <strong>innovación</strong> y cómo será tu <strong>equipo</strong>: tamaño, salario, formación y perfil.</span>
+            </div>
+            <div class="plan-steps" style="--steps:7">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">I+D</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Plantilla</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Salario</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Personal</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,6)"><span class="ps-num">6</span><span class="ps-label">Perfil</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,7)"><span class="ps-num">7</span><span class="ps-label">Gastos</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>👥 Organización</h3><p>Pantalla de inicio: investigación y desarrollo, personal y talento, y evaluación de gastos.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Detrás de cada marca de lujo hay un equipo que la hace posible.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-org-inicio.jpg" alt="Planificación · Organización — Organización" loading="lazy" onclick="openLightbox('assets/plan-org-inicio.jpg','Planificación · Organización — Organización')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>🔬 Investigación y desarrollo</h3><p>Defines el gasto en innovación de cada año.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Se recomienda entre el 0,75 % y el 5 % de la inversión en materia prima: poca innovación te estanca y demasiada es un derroche.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-org-investigacion.jpg" alt="Planificación · Organización — Investigación y desarrollo" loading="lazy" onclick="openLightbox('assets/plan-org-investigacion.jpg','Planificación · Organización — Investigación y desarrollo')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>🧑‍🎨 Personal y talento</h3><p>Los departamentos de tu marca: dirección, diseñadores, modelos, equipo de producción, y marketing y comunicación.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Conocer la función de cada área te ayuda a decidir dónde reforzar.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-org-plantilla.jpg" alt="Planificación · Organización — Personal y talento" loading="lazy" onclick="openLightbox('assets/plan-org-plantilla.jpg','Planificación · Organización — Personal y talento')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>💶 Nivel salarial</h3><p>Ajustas los sueldos de referencia entre −18 % y +18 %.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Un mejor salario permite exigir un perfil más completo, pero eleva los gastos cada año.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-org-salario.jpg" alt="Planificación · Organización — Nivel salarial" loading="lazy" onclick="openLightbox('assets/plan-org-salario.jpg','Planificación · Organización — Nivel salarial')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>📐 Personal por departamento</h3><p>Comparas la plantilla ideal según el volumen de piezas y decides si amplías algún departamento.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Más personal mejora el servicio y aumenta los costos: encuentra el equilibrio.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-org-personal.jpg" alt="Planificación · Organización — Personal por departamento" loading="lazy" onclick="openLightbox('assets/plan-org-personal.jpg','Planificación · Organización — Personal por departamento')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="6">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">6</div><div><h3>🎓 Perfil del personal</h3><p>Fijas el gasto en formación y repartes puntos entre creatividad, preparación y ética, y conocimiento de tendencias.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">El total de puntos depende del nivel salarial que hayas elegido.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-org-perfil.jpg" alt="Planificación · Organización — Perfil del personal" loading="lazy" onclick="openLightbox('assets/plan-org-perfil.jpg','Planificación · Organización — Perfil del personal')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="7">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">7</div><div><h3>🧾 Gastos de personal</h3><p>El salario medio, la formación y el gasto total por departamento.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Comprueba que el equipo que quieres cabe en tu presupuesto.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-org-gastos.jpg" alt="Planificación · Organización — Gastos de personal" loading="lazy" onclick="openLightbox('assets/plan-org-gastos.jpg','Planificación · Organización — Gastos de personal')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 💶 7 · Previsión de Ventas e Ingresos ===================== -->
+    <div class="slide" id="slide19">
+        <div class="slide-header">
+            <h1>💶 7 · Previsión de Ventas e Ingresos</h1>
+            <h2>Planificación — cuánto vas a vender y a qué precio</h2>
+            <div class="slide-number">16</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">5 pantallas</span>
+                <span>Estimas la <strong>participación</strong> en cada segmento y fijas el <strong>precio</strong> de tus tres productos para tres años.</span>
+            </div>
+            <div class="plan-steps" style="--steps:5">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Demanda</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Ventas</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Precios</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Ingresos</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>💶 Previsión de ventas e ingresos</h3><p>Pantalla de inicio: tasa de demanda, estimación de ventas, precios y total de ingresos.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">De esta previsión dependen la producción, la financiación y los resultados.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-prev-inicio.jpg" alt="Planificación · Previsión de Ventas e Ingresos — Previsión de ventas e ingresos" loading="lazy" onclick="openLightbox('assets/plan-prev-inicio.jpg','Planificación · Previsión de Ventas e Ingresos — Previsión de ventas e ingresos')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>📈 Demanda de productos</h3><p>Estimas el porcentaje de participación de cada producto en tus dos segmentos y consultas a los competidores.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Sé realista: una previsión demasiado optimista infla unos ingresos que quizá no lleguen.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-prev-demanda.jpg" alt="Planificación · Previsión de Ventas e Ingresos — Demanda de productos" loading="lazy" onclick="openLightbox('assets/plan-prev-demanda.jpg','Planificación · Previsión de Ventas e Ingresos — Demanda de productos')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>🛍️ Estimación de ventas</h3><p>Las unidades que venderías por segmento y producto, frente a la demanda potencial.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Te permite comprobar si tu previsión es alcanzable.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-prev-ventas.jpg" alt="Planificación · Previsión de Ventas e Ingresos — Estimación de ventas" loading="lazy" onclick="openLightbox('assets/plan-prev-ventas.jpg','Planificación · Previsión de Ventas e Ingresos — Estimación de ventas')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>🏷️ Precio de los productos</h3><p>Fijas el precio promedio de cada producto para los tres años, con los costos de fabricación a la vista.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">El precio debe cubrir los costos, reflejar tu posicionamiento y seguir siendo atractivo para tus segmentos.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-prev-precios.jpg" alt="Planificación · Previsión de Ventas e Ingresos — Precio de los productos" loading="lazy" onclick="openLightbox('assets/plan-prev-precios.jpg','Planificación · Previsión de Ventas e Ingresos — Precio de los productos')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>💰 Estimación de ingresos</h3><p>Los ingresos por segmento, por producto y totales de cada año.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Muestra qué producto y qué segmento sostienen tu negocio.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-prev-ingresos.jpg" alt="Planificación · Previsión de Ventas e Ingresos — Estimación de ingresos" loading="lazy" onclick="openLightbox('assets/plan-prev-ingresos.jpg','Planificación · Previsión de Ventas e Ingresos — Estimación de ingresos')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 📈 8 · Margen Operativo ===================== -->
+    <div class="slide" id="slide20">
+        <div class="slide-header">
+            <h1>📈 8 · Margen Operativo</h1>
+            <h2>Planificación — costos, financiación y resultados</h2>
+            <div class="slide-number">17</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">6 pantallas</span>
+                <span>Revisas costos y gastos, decides la <strong>financiación</strong> y compruebas los resultados previstos a tres años.</span>
+            </div>
+            <div class="plan-steps" style="--steps:6">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">Inicio</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Coste ventas</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Gastos</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Financiación</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Resultados</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,6)"><span class="ps-num">6</span><span class="ps-label">Indicadores</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>📈 Resultados de tu marca</h3><p>Pantalla de inicio: costes de las ventas, gastos de operación, estado de resultados y financiación.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Aquí todas tus decisiones se convierten en cifras.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mar-inicio.jpg" alt="Planificación · Margen Operativo — Resultados de tu marca" loading="lazy" onclick="openLightbox('assets/plan-mar-inicio.jpg','Planificación · Margen Operativo — Resultados de tu marca')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>🧵 Coste de las ventas</h3><p>Las unidades previstas y el costo de materia prima y maquila de cada año.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Es lo primero que se descuenta de los ingresos para conocer tu margen.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mar-coste-ventas.jpg" alt="Planificación · Margen Operativo — Coste de las ventas" loading="lazy" onclick="openLightbox('assets/plan-mar-coste-ventas.jpg','Planificación · Margen Operativo — Coste de las ventas')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>🧾 Gastos de operación</h3><p>Marketing, innovación, personal, formación y gastos generales.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Identifica qué partidas pesan más y si son razonables para tu nivel de ingresos.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mar-gastos.jpg" alt="Planificación · Margen Operativo — Gastos de operación" loading="lazy" onclick="openLightbox('assets/plan-mar-gastos.jpg','Planificación · Margen Operativo — Gastos de operación')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>🏦 Financiación</h3><p>Decides el capital que aportan los socios y el préstamo a largo plazo: importe, plazo e interés.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Si no cubres tus necesidades, el sistema genera automáticamente un crédito a corto plazo.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mar-financiacion.jpg" alt="Planificación · Margen Operativo — Financiación" loading="lazy" onclick="openLightbox('assets/plan-mar-financiacion.jpg','Planificación · Margen Operativo — Financiación')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>📑 Cuenta de resultados</h3><p>La cuenta de resultados prevista, desde el año 0 hasta el año 3.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Es normal tener pérdidas en el año 0; lo importante es cuándo y cuánto empiezas a ganar.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mar-resultados.jpg" alt="Planificación · Margen Operativo — Cuenta de resultados" loading="lazy" onclick="openLightbox('assets/plan-mar-resultados.jpg','Planificación · Margen Operativo — Cuenta de resultados')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="6">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">6</div><div><h3>🎯 Indicadores de planificación</h3><p>El resumen de clientes, ingresos, gastos, endeudamiento y rentabilidad de cada año.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">En una sola tabla ves la evolución completa de tu plan.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-mar-indicadores.jpg" alt="Planificación · Margen Operativo — Indicadores de planificación" loading="lazy" onclick="openLightbox('assets/plan-mar-indicadores.jpg','Planificación · Margen Operativo — Indicadores de planificación')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: ✅ 9 · Evaluación y cierre ===================== -->
+    <div class="slide" id="slide21">
+        <div class="slide-header">
+            <h1>✅ 9 · Evaluación y cierre</h1>
+            <h2>Planificación — controles finales antes de competir</h2>
+            <div class="slide-number">18</div>
+        </div>
+        <div class="slide-content">
+            <div class="phase-intro">
+                <span class="badge badge-teal">9 pantallas</span>
+                <span>Repasas el plan por apartados: lo que aparece en <strong>rojo</strong> conviene revisarlo antes de cerrar la etapa.</span>
+            </div>
+            <div class="plan-steps" style="--steps:9">
+                <button class="plan-step active" onclick="showPlanStep(this,1)"><span class="ps-num">1</span><span class="ps-label">FODA</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,2)"><span class="ps-num">2</span><span class="ps-label">Propuesta</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,3)"><span class="ps-num">3</span><span class="ps-label">Líneas</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,4)"><span class="ps-num">4</span><span class="ps-label">Demanda</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,5)"><span class="ps-num">5</span><span class="ps-label">Personal</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,6)"><span class="ps-num">6</span><span class="ps-label">Marketing</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,7)"><span class="ps-num">7</span><span class="ps-label">Resultados</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,8)"><span class="ps-num">8</span><span class="ps-label">Informes</span></button>
+                <button class="plan-step" onclick="showPlanStep(this,9)"><span class="ps-num">9</span><span class="ps-label">Finalizar</span></button>
+            </div>
+            <div class="plan-panel active" data-step="1">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">1</div><div><h3>🧩 Diagnóstico FODA</h3><p>Escribes los puntos fuertes y débiles, las oportunidades y las amenazas de tu marca.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Resume en una página lo que el equipo aprendió del mercado y de sí mismo.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-foda.jpg" alt="Planificación · Evaluación — Diagnóstico FODA" loading="lazy" onclick="openLightbox('assets/plan-eva-foda.jpg','Planificación · Evaluación — Diagnóstico FODA')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="2">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">2</div><div><h3>💎 Control de la propuesta de valor</h3><p>Tus prioridades y la evaluación de la propuesta en cada segmento, con colores.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">El verde en la evaluación global es un requisito para finalizar correctamente la planificación.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-propuesta.jpg" alt="Planificación · Evaluación — Control de la propuesta de valor" loading="lazy" onclick="openLightbox('assets/plan-eva-propuesta.jpg','Planificación · Evaluación — Control de la propuesta de valor')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="3">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">3</div><div><h3>🧭 Líneas de actuación</h3><p>Defines al menos tres líneas de actuación por apartado: producto, ingresos, costos y resultados.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">✍️ Tomas decisiones</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Escribir el plan obliga al equipo a ponerse de acuerdo.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-lineas.jpg" alt="Planificación · Evaluación — Líneas de actuación" loading="lazy" onclick="openLightbox('assets/plan-eva-lineas.jpg','Planificación · Evaluación — Líneas de actuación')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="4">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">4</div><div><h3>📊 Datos de demanda</h3><p>La población, la demanda por segmento, los criterios de decisión y la descripción de los competidores.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Una última mirada al mercado para confirmar tus elecciones.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-demanda.jpg" alt="Planificación · Evaluación — Datos de demanda" loading="lazy" onclick="openLightbox('assets/plan-eva-demanda.jpg','Planificación · Evaluación — Datos de demanda')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="5">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">5</div><div><h3>👥 Control de personal</h3><p>La plantilla, la variación salarial y los costes de personal.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Verifica que el equipo corresponde al servicio que prometes.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-personal.jpg" alt="Planificación · Evaluación — Control de personal" loading="lazy" onclick="openLightbox('assets/plan-eva-personal.jpg','Planificación · Evaluación — Control de personal')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="6">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">6</div><div><h3>📣 Control de marketing</h3><p>El gasto en marketing sobre los ingresos, frente al 5 % recomendado, y la prioridad de los medios.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Confirma que el esfuerzo comercial es suficiente.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-marketing.jpg" alt="Planificación · Evaluación — Control de marketing" loading="lazy" onclick="openLightbox('assets/plan-eva-marketing.jpg','Planificación · Evaluación — Control de marketing')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="7">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">7</div><div><h3>📈 Control de resultados</h3><p>Los ratios de rentabilidad y endeudamiento, la financiación y la cuenta de resultados.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Son las cifras que miraría cualquier inversor antes de apoyar tu marca.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-resultados.jpg" alt="Planificación · Evaluación — Control de resultados" loading="lazy" onclick="openLightbox('assets/plan-eva-resultados.jpg','Planificación · Evaluación — Control de resultados')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="8">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">8</div><div><h3>🗂️ Informes de apoyo</h3><p>Dos informes con los requisitos del plan, marcados en verde o en rojo.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Un rojo no significa un error: señala un riesgo que debes conocer y poder justificar.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-informes.jpg" alt="Planificación · Evaluación — Informes de apoyo" loading="lazy" onclick="openLightbox('assets/plan-eva-informes.jpg','Planificación · Evaluación — Informes de apoyo')"></div>
+                </div>
+            </div>
+            <div class="plan-panel" data-step="9">
+                <div class="dec-block">
+                    <div class="dec-head"><div class="dec-num">9</div><div><h3>🏁 Iniciar Gestión</h3><p>El último control antes de cerrar la planificación.</p></div></div>
+                    <div class="plan-tabs"><span class="plan-tabs-label">Pantalla:</span><span class="plan-tab">👁️ Consulta / análisis</span></div>
+                    <div class="plan-why"><span class="cm-why-label">💡 Por qué importa</span><p class="cm-why-text">Tu equipo marca que ha terminado, y el profesor cierra la etapa para que todos pasen a la Gestión.</p></div>
+                    <div class="dec-shot"><img src="assets/plan-eva-finalizar.jpg" alt="Planificación · Evaluación — Iniciar Gestión" loading="lazy" onclick="openLightbox('assets/plan-eva-finalizar.jpg','Planificación · Evaluación — Iniciar Gestión')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: DIVISORIA — GESTIÓN ===================== -->
+    <div class="slide" id="slide22">
+        <div class="section-divider">
+            <div class="sd-icon">🏁</div>
+            <div class="sd-eyebrow">Sección</div>
+            <h1>Gestión</h1>
+            <p>Fase 2 · Tu marca sale al mercado y compite durante 3 periodos</p>
+            <div class="sd-rule"></div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: DIVISORIA — CUADRO DE MANDO ===================== -->
+    <div class="slide" id="slide23">
+        <div class="section-divider">
+            <div class="sd-icon">📊</div>
+            <div class="sd-eyebrow">Sección</div>
+            <h1>Cuadro de Mando</h1>
+            <p>Así verás los resultados de tu empresa en el simulador</p>
+            <div class="sd-rule"></div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 📊 Cuadro de Mando ===================== -->
+    <div class="slide" id="slide24">
+        <div class="slide-header">
+            <h1>📊 Cuadro de Mando</h1>
+            <h2>Los informes para analizar tu marca y compararte con la competencia</h2>
+            <div class="slide-number">19</div>
+        </div>
+        <div class="slide-content">
+            <div class="reserved">
+                <h3>📊 Cuadro de Mando — pendiente de capturas</h3>
+                <p>Se completa cuando el grupo de prueba pase a la fase de Gestión (periodo 1).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: DIVISORIA — LAS DECISIONES DEL SIMULADOR ===================== -->
+    <div class="slide" id="slide25">
+        <div class="section-divider">
+            <div class="sd-icon">🕹️</div>
+            <div class="sd-eyebrow">Sección</div>
+            <h1>Las Decisiones del Simulador</h1>
+            <p>Las pantallas donde introduces tus decisiones cada periodo</p>
+            <div class="sd-rule"></div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: 🕹️ Las Decisiones del Simulador ===================== -->
+    <div class="slide" id="slide26">
+        <div class="slide-header">
+            <h1>🕹️ Las Decisiones del Simulador</h1>
+            <h2>Las pantallas para ajustar tu marca en cada periodo de gestión</h2>
+            <div class="slide-number">20</div>
+        </div>
+        <div class="slide-content">
+            <div class="reserved">
+                <h3>🕹️ Las Decisiones del Simulador — pendiente de capturas</h3>
+                <p>Se completa cuando el grupo de prueba pase a la fase de Gestión (periodo 1).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: MÉTODOS DE IMPLEMENTACIÓN ===================== -->
+    <div class="slide" id="slide27">
+        <div class="slide-header">
+            <h1>📚 Métodos de Implementación</h1>
+            <h2>Cuatro formas de integrar el simulador en tu programa académico</h2>
+            <div class="slide-number">21</div>
+        </div>
+        <div class="slide-content">
+
+            <!-- MÉTODO DEDUCTIVO -->
+            <div class="method m-orange">
+                <div class="method-head">
+                    <h3>🔵 Método Deductivo</h3>
+                    <div class="method-quote">"El simulador como herramienta de demostración de aprendizaje"</div>
+                </div>
+                <div class="method-body">
+                    <div class="tl-title">Línea de Tiempo de Implementación</div>
+                    <div class="tl-sub">Parte de la teoría hacia la práctica. Ideal para validar conocimientos previos.</div>
+                    <div class="tl"><div class="tl-track">
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 0</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 6</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 12</span></div>
+                        <div class="tl-node"><span class="tl-act">📖</span><span class="tl-label above">Manual</span></div>
+                        <div class="tl-node"><span class="tl-act">📊</span><span class="tl-label below">Cuadro de Mando</span></div>
+                        <div class="tl-node"><span class="tl-act">🎮</span><span class="tl-label above">Decisión 1</span></div>
+                        <div class="tl-node"><span class="tl-act">🎮</span><span class="tl-label below">Decisión 2</span></div>
+                        <div class="tl-node"><span class="tl-act">🏁</span><span class="tl-label above">Decisión Final</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 16</span></div>
+                    </div></div>
+                    <div class="features">
+                        <h4>📋 Características</h4>
+                        <ul>
+                            <li>Comienzas estudiando el manual y la teoría antes de decidir</li>
+                            <li>La primera ronda de decisiones ya está fundamentada en los conceptos aprendidos</li>
+                            <li>Análisis de resultados mediante el Cuadro de Mando</li>
+                            <li>El simulador demuestra y valida la teoría en la práctica</li>
+                            <li>Cierre consolidando teoría + evidencia de resultados</li>
+                        </ul>
+                        <div class="ideal"><strong>✅ Ideal para:</strong> Asignaturas formales, cursos con base teórica previa, evaluación de competencias.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÉTODO INDUCTIVO -->
+            <div class="method m-green">
+                <div class="method-head">
+                    <h3>🟢 Método Inductivo</h3>
+                    <div class="method-quote">"El simulador como herramienta que motiva el aprendizaje"</div>
+                </div>
+                <div class="method-body">
+                    <div class="tl-title">Línea de Tiempo de Implementación</div>
+                    <div class="tl-sub">Parte de la experiencia práctica hacia la teoría. Aprendizaje por descubrimiento.</div>
+                    <div class="tl"><div class="tl-track">
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 0</span></div>
+                        <div class="tl-node"><span class="tl-act">📖</span><span class="tl-label above">Manual</span></div>
+                        <div class="tl-node"><span class="tl-act">📊</span><span class="tl-label below">Cuadro de Mando</span></div>
+                        <div class="tl-node"><span class="tl-act">🎮</span><span class="tl-label above">Decisión 1</span></div>
+                        <div class="tl-node"><span class="tl-act">🎮</span><span class="tl-label below">Decisión 2</span></div>
+                        <div class="tl-node"><span class="tl-act">🏁</span><span class="tl-label above">Decisión Final</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 6</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 12</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 16</span></div>
+                    </div></div>
+                    <div class="features">
+                        <h4>📋 Características</h4>
+                        <ul>
+                            <li>Empiezas a decidir SIN leer el manual (aprendizaje por descubrimiento)</li>
+                            <li>Consultas el manual tras la primera experiencia para entender resultados</li>
+                            <li>Análisis de resultados mediante el Cuadro de Mando</li>
+                            <li>Segunda ronda informada por la teoría</li>
+                            <li>Cierre con aprendizaje consolidado tras reflexión sobre errores</li>
+                        </ul>
+                        <div class="ideal"><strong>✅ Ideal para:</strong> Bootcamps, workshops, aprendizaje experiencial, motivación inicial.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÉTODO MIXTO -->
+            <div class="method m-teal">
+                <div class="method-head">
+                    <h3>🔷 Método Mixto</h3>
+                    <div class="method-quote">"El simulador como evidencia de aprendizaje acumulativo"</div>
+                </div>
+                <div class="method-body">
+                    <div class="tl-title">Línea de Tiempo de Implementación</div>
+                    <div class="tl-sub">Combina lo mejor de ambos mundos. Alterna teoría y práctica intercaladamente.</div>
+                    <div class="tl"><div class="tl-track">
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 0</span></div>
+                        <div class="tl-node"><span class="tl-act">📖</span><span class="tl-label above">Manual</span></div>
+                        <div class="tl-node"><span class="tl-act">📊</span><span class="tl-label above">Cuadro de Mando</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 6</span></div>
+                        <div class="tl-node"><span class="tl-act">🎮</span><span class="tl-label above">Decisión 1</span></div>
+                        <div class="tl-node"><span class="tl-act">🎮</span><span class="tl-label above">Decisión 2</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 12</span></div>
+                        <div class="tl-node"><span class="tl-act">🏁</span><span class="tl-label above">Decisión Final</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 16</span></div>
+                    </div></div>
+                    <div class="features">
+                        <h4>📋 Características</h4>
+                        <ul>
+                            <li>Alternas bloques de teoría con rondas de decisión</li>
+                            <li>Cada concepto se aplica de inmediato en el simulador</li>
+                            <li>Análisis continuo con el Cuadro de Mando entre rondas</li>
+                            <li>Aprendizaje acumulativo: cada periodo construye sobre el anterior</li>
+                            <li>Cierre con evidencia del progreso a lo largo del curso</li>
+                        </ul>
+                        <div class="ideal"><strong>✅ Ideal para:</strong> Asignaturas semestrales y programas con sesiones regulares.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MÉTODOS ALTERNOS -->
+            <div class="method m-purple">
+                <div class="method-head">
+                    <h3>🟣 Métodos Alternos</h3>
+                    <div class="method-quote">"Presencial + Autónomo. Flexibilidad máxima"</div>
+                </div>
+                <div class="method-body">
+                    <div class="tl-title">Modalidades Disponibles</div>
+                    <div class="tl-sub">Dos formatos adaptables según necesidades del grupo.</div>
+
+                    <div class="alt-sub">📅 Presencial — Semanal</div>
+                    <div class="tl" style="padding:46px 8px 28px;"><div class="tl-track">
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 0</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 1</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 2</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 3</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Semana 4</span></div>
+                    </div></div>
+                    <div class="tl-auto">
+                        <span class="tl-auto-lbl">Trabajo<br>Autónomo</span>
+                        <div class="tl-auto-pins">
+                            <div class="tl-auto-pin"><span class="pin-lbl">Manual</span><span class="pin-c">📖</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión 1</span><span class="pin-c">🎮</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión 2</span><span class="pin-c">🎮</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión 3</span><span class="pin-c">🎮</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión Final</span><span class="pin-c">🏁</span></div>
+                        </div>
+                    </div>
+
+                    <div class="alt-sub">🔥 Presencial — Intensivo (fin de semana)</div>
+                    <div class="tl" style="padding:46px 8px 28px;"><div class="tl-track">
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Viernes</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Sábado</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Viernes</span></div>
+                        <div class="tl-node"><span class="tl-week"></span><span class="tl-label below wk">Sábado</span></div>
+                    </div></div>
+                    <div class="tl-auto">
+                        <span class="tl-auto-lbl">Trabajo<br>Autónomo</span>
+                        <div class="tl-auto-pins">
+                            <div class="tl-auto-pin"><span class="pin-lbl">Manual</span><span class="pin-c">📖</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión 1</span><span class="pin-c">🎮</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión 2</span><span class="pin-c">🎮</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión 3</span><span class="pin-c">🎮</span></div>
+                            <div class="tl-auto-pin"><span class="pin-lbl">Decisión Final</span><span class="pin-c">🏁</span></div>
+                        </div>
+                    </div>
+                    <div class="features">
+                        <h4>📋 Características</h4>
+                        <ul>
+                            <li>Combina sesiones presenciales con trabajo autónomo del equipo</li>
+                            <li>Disponible en formato semanal o intensivo de fin de semana</li>
+                            <li>Las decisiones se preparan de forma autónoma entre sesiones</li>
+                            <li>Máxima flexibilidad de calendario para el grupo</li>
+                            <li>El facilitador guía solo los puntos de encuentro clave</li>
+                        </ul>
+                        <div class="ideal"><strong>✅ Ideal para:</strong> Programas ejecutivos, educación continua y grupos con poca disponibilidad.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- ===================== SLIDE: FAQ ===================== -->
+    <div class="slide" id="slide28">
+        <div class="slide-header">
+            <h1>❓ Preguntas Frecuentes</h1>
+            <h2>Las dudas más comunes antes de iniciar la simulación</h2>
+            <div class="slide-number">22</div>
+        </div>
+        <div class="slide-content">
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Cuántos periodos tiene la simulación?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">Primero haces la <strong>Planificación</strong> (periodo 0) y después gestionas tu marca durante <strong>3 periodos</strong>. El calendario exacto lo define el profesor.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Cómo se pasa de la Planificación a la Gestión?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">En la pantalla <strong>Finalizar</strong>, tu equipo marca que ha terminado la planificación. Luego el <strong>profesor</strong> cierra la etapa para todo el grupo. Es importante terminar a tiempo: el equipo que no haya planificado su marca no podrá participar en la Gestión.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Puedo cambiar mis decisiones después de guardarlas?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">Sí, mientras la etapa esté <strong>abierta</strong> puedes modificarlas y guardar de nuevo. Una vez cerrada la planificación, algunas, como la línea de productos, ya no se pueden cambiar.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Qué pasa si cambio la línea de productos a mitad del plan?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">Tendrás que volver a tomar las decisiones que dependen de ella, como los proveedores y los productos. Por eso conviene definirla bien desde el inicio.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Tengo que guardar en cada pestaña?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">No hace falta guardar en cada una, pero <strong>sí antes de salir de la página</strong>. Al guardar, el simulador recalcula todos los resultados y puede tardar unos segundos.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Por qué me da error al guardar un texto?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">Evita símbolos como <strong>&amp;</strong>, <strong>&lt;</strong>, <strong>&gt;</strong>, comillas o barras en los cuadros de texto: pueden generar un error al guardar.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Qué significan los colores de los controles?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">El <strong>verde</strong> indica que cumples lo recomendado. El <strong>rojo</strong> no siempre es un error, pero señala un riesgo que debes revisar y poder justificar.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Cómo se evalúa mi desempeño?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">A través del <strong>Valor de la Compañía</strong>, que refleja la calidad de la gestión de cada equipo. Tu profesor te indicará cómo se integra en la nota.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">¿Necesito conocimientos previos de moda o de finanzas?<span class="icon">▼</span></div>
+                    <div class="accordion-body"><div class="accordion-content">No es indispensable. El simulador explica cada apartado y el manual te guía paso a paso: aprenderás estos conceptos mientras construyes tu marca.</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SLIDE: CIERRE ===================== -->
+    <div class="slide" id="slide29">
+        <div class="closing">
+            <h1>¡Gracias!</h1>
+            <p class="thanks-sub">Gracias por participar en Luxe Atelier</p>
+            <div class="contact-box">
+                <div class="contact-line">📧 <a href="mailto:fidelizacion@simuladoresdenegocios.co">fidelizacion@simuladoresdenegocios.co</a></div>
+                <div class="contact-line"><svg class="wa-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg> <a href="https://wa.me/573017903086">301 790 3086</a></div>
+            </div>
+            <div class="social-row">
+                <a class="social-icon" href="https://co.linkedin.com/company/simuladores-de-negocios-colombia-sas" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M100.28 448H7.4V148.9h92.88zm-46.44-338.7C24.09 109.3 0 85.18 0 55.7A53.79 53.79 0 0 1 53.79 1.9c29.7 0 53.8 24.09 53.8 53.8 0 29.48-24.1 53.6-53.75 53.6zM447.9 448h-92.68V302.4c0-34.7-.7-79.4-48.4-79.4-48.4 0-55.8 37.8-55.8 76.9V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/></svg>
+                </a>
+                <a class="social-icon" href="https://www.youtube.com/@SimuladoresdeNegocios/videos" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6-11.4 42.9-11.4 132.3-11.4 132.3s0 89.4 11.4 132.3c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.1 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232 335.1V177l143.7 79.1L232 335.1z"/></svg>
+                </a>
+                <a class="social-icon" href="https://simuladordenegocios.co/" target="_blank" rel="noopener" aria-label="Página web">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </a>
+            </div>
+            <div class="sdn-img-box" id="sdn-box">
+                <img class="sdn-img" src="assets/logo-sdn.png" alt="Simuladores de Negocios Colombia"
+                     onerror="document.getElementById('sdn-box').style.display='none'; document.getElementById('sdn-text-fallback').style.display='flex';">
+            </div>
+            <div class="sdn-logo" id="sdn-text-fallback" style="display:none;">
+                <span class="sdn-mark">↻</span>
+                <span class="sdn-text">
+                    <span class="sdn-main">SIMULADORES</span>
+                    <span class="sdn-sub">de negocios</span>
+                    <span class="sdn-col">Colombia</span>
+                </span>
+            </div>
+            <div class="brand-pill">💎 Luxe Atelier</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ===================== NAV BAR ===================== -->
+<div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>◀ Anterior</button>
+    <div class="slide-counter" id="slideCounter">1 / 29</div>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente ▶</button>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    function startPresentation() {
+        document.getElementById('introOverlay').classList.add('hidden');
+        updateSlide();
+    }
+
+    function changeSlide(direction) {
+        const newSlide = currentSlide + direction;
+        if (newSlide >= 1 && newSlide <= totalSlides) {
+            currentSlide = newSlide;
+            updateSlide();
+        }
+    }
+
+    function updateSlide() {
+        slides.forEach(function(s) { s.classList.remove('active'); });
+        slides[currentSlide - 1].classList.add('active');
+
+        document.getElementById('prevBtn').disabled = currentSlide === 1;
+        document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        document.getElementById('nextBtn').innerHTML = currentSlide === totalSlides ? '✓ Finalizar' : 'Siguiente ▶';
+        document.getElementById('slideCounter').textContent = currentSlide + ' / ' + totalSlides;
+
+        const progress = (currentSlide / totalSlides) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAccordion(header) { header.parentElement.classList.toggle('active'); }
+    function toggleFactor(header) { header.parentElement.classList.toggle('active'); }
+
+    // ===== RECORRIDO POR PASOS (Cuadro de Mando y Decisiones) =====
+    function showPlanStep(btn, n) {
+        const box = btn.closest(".slide-content");
+        box.querySelectorAll(".plan-step").forEach(function(b, i) { b.classList.toggle("active", i === n - 1); });
+        box.querySelectorAll(".plan-panel").forEach(function(p) { p.classList.toggle("active", p.dataset.step == n); });
+    }
+
+    // ===== LIGHTBOX =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.add('active');
+    }
+    function closeLightbox() { lightbox.classList.remove('active'); }
+
+    document.addEventListener('keydown', function(e) {
+        if (lightbox.classList.contains('active')) { if (e.key === 'Escape') closeLightbox(); return; }
+        if (document.getElementById('introOverlay').classList.contains('hidden') === false) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+        else if (e.key === 'ArrowLeft') { changeSlide(-1); }
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', function(e) {
+        if (lightbox.classList.contains('active')) return;
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) { changeSlide(diff > 0 ? 1 : -1); }
+    });
+</script>
+
+</body>
+</html>
